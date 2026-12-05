@@ -273,7 +273,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
     const rec = data.recuerdos||[];
     const media = rec.flatMap(r=>r.fotos||[]);
     const videos = media.filter(p=>VIDEO.test(p)).length;
-    const places = new Set(rec.map(r=>(r.lugar||"").trim().toLowerCase()).filter(Boolean)).size;
+    const places = new Set(rec.map(r=>r.lugar).concat(data.lugares||[]).map(p=>(p||"").trim().toLowerCase()).filter(Boolean)).size;
     const s=$("stats"); s.textContent="";
     if (data.inicio) s.append(el("span",{},["Desde el ", el("b",{textContent:fmtDate(data.inicio)})]));
     [[rec.length,"recuerdos"],[media.length-videos,"fotos"],[videos,"videos"],[(data.canciones||[]).length,"canciones"],[places,"lugares"]]
@@ -330,8 +330,9 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
   function renderPlaces(){
     const counts=new Map();
     (data.recuerdos||[]).forEach(r=>{ const p=(r.lugar||"").trim(); if(!p) return; const k=p.toLowerCase(); const c=counts.get(k)||{name:p,n:0}; c.n++; counts.set(k,c); });
+    (data.lugares||[]).forEach(p=>{ p=(p||"").trim(); const k=p.toLowerCase(); if(p && !counts.has(k)) counts.set(k,{name:p,n:0}); });
     const chips=$("chips"); chips.textContent="";
-    [...counts.values()].sort((a,b)=>b.n-a.n).forEach(({name,n})=>chips.append(el("a",{className:"chip",href:mapsUrl(name),target:"_blank",rel:"noopener"},[el("span",{textContent:"📍 "+name}), el("small",{textContent:n})])));
+    [...counts.values()].sort((a,b)=>b.n-a.n).forEach(({name,n})=>chips.append(el("a",{className:"chip",href:mapsUrl(name),target:"_blank",rel:"noopener"},[el("span",{textContent:"📍 "+name}), n?el("small",{textContent:n}):null])));
     $("places").hidden = counts.size===0;
   }
 
