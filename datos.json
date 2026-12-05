@@ -118,35 +118,35 @@
     },
     {
       "titulo": "Concierto en el Movistar Arena",
-      "fecha": "",
-      "lugar": "Movistar Arena, Bogotá",
+      "fecha": "2025-12-20",
+      "lugar": "Movistar Arena, Bogotá, Colombia",
       "fotos": [
         "fotos/concierto-movistar-arena/1.jpg",
         "fotos/concierto-movistar-arena/2.jpg"
       ],
-      "nota": ""
+      "nota": "El octavo concierto de Beéle en el Movistar Arena."
     },
     {
       "titulo": "Noche en la finca",
-      "fecha": "",
+      "fecha": "2025-12",
       "fotos": [
         "fotos/noche-en-la-finca/1.jpg"
       ],
-      "lugar": "",
+      "lugar": "Melgar, Tolima, Colombia",
       "nota": ""
     },
     {
       "titulo": "Día de piscina",
-      "fecha": "",
+      "fecha": "2025-12",
       "fotos": [
         "fotos/dia-de-piscina/1.jpg"
       ],
-      "lugar": "",
+      "lugar": "Melgar, Tolima, Colombia",
       "nota": ""
     },
     {
       "titulo": "Así se verían nuestros hijos",
-      "fecha": "",
+      "fecha": "2025-12-23",
       "fotos": [
         "fotos/nuestros-hijos/1.jpg",
         "fotos/nuestros-hijos/2.jpg",
@@ -157,29 +157,29 @@
     },
     {
       "titulo": "Beso en el espejo",
-      "fecha": "",
+      "fecha": "2026-05",
       "fotos": [
         "fotos/beso-en-el-espejo/1.jpg"
       ],
-      "lugar": "",
+      "lugar": "Georgetown, Kentucky, USA",
       "nota": ""
     },
     {
       "titulo": "Comida en Moe's",
-      "fecha": "",
+      "fecha": "2026-05",
       "fotos": [
         "fotos/comida-en-moes/1.jpg"
       ],
-      "lugar": "",
+      "lugar": "Moe's, Lexington, Kentucky, USA",
       "nota": ""
     },
     {
       "titulo": "En la cancha",
-      "fecha": "",
+      "fecha": "2026-05",
       "fotos": [
         "fotos/en-la-cancha/video.mp4"
       ],
-      "lugar": "",
+      "lugar": "Cincinnati, Ohio, USA",
       "nota": ""
     }
   ],
