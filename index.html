@@ -117,6 +117,46 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
   .year{grid-template-columns:1fr;gap:12px}.year>h2{position:static}
   .track{grid-template-columns:36px 1fr}.track .ops{grid-column:2}
 }
+/* Pensamientos */
+.thoughts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:20px}
+.thought{position:relative;background:var(--rose-soft);padding:18px 18px 14px;transform:rotate(var(--r,0deg));box-shadow:0 8px 20px -12px var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
+.thought p{margin:0;font-family:var(--f-hand);font-size:1.45rem;line-height:1.2;overflow-wrap:anywhere}
+.thought small{color:var(--muted);font-size:.78rem;letter-spacing:.03em}
+.thought .del{align-self:flex-start}
+
+/* Modo edición */
+.edit-only{display:none!important}
+body.editing .edit-only{display:inline-flex!important}
+body.editing section.edit-only{display:block!important}
+.foot-row{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:4px 6px;color:var(--muted);font:500 .8rem var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.editbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px var(--shadow);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.editbar .lbl{font-size:.8rem;color:var(--rose);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+body.editing{padding-bottom:84px}
+.btn.primary{background:var(--rose);border-color:var(--rose);color:var(--card);font-weight:700}
+.btn.danger{color:var(--rose)}
+.btn.small{padding:4px 10px;font-size:.78rem}
+.form{padding:22px;display:flex;flex-direction:column;gap:14px;max-width:640px}
+.form h3{font-size:1.6rem}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:500;color:var(--muted)}
+.form label.check{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:.9rem}
+.form input[type=text],.form input[type=password],.form textarea,.form select{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.form textarea{min-height:90px;resize:vertical}
+.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .help{font-size:.85rem;color:var(--muted);margin:0}
+.form ol.help{padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.form .help a{color:var(--rose)}
+.form .err{color:var(--rose);font-size:.9rem;min-height:1.2em;margin:0}
+.form .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.form .actions .left{margin-right:auto}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumb{position:relative;width:76px;height:76px;background:var(--rose-soft);overflow:hidden}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+.thumb .x{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(20,10,15,.75);color:#fff;cursor:pointer;line-height:1}
+.thumb .new{position:absolute;left:3px;bottom:3px;background:var(--rose);color:#fff;font-size:.65rem;padding:1px 5px;border-radius:999px}
+#formDlg,#tokenDlg{max-width:min(640px,calc(100vw - 24px))}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:.9rem;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+@media (max-width:720px){.form .row2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.polaroid,.cover{transform:none}}
 </style>
 </head>
@@ -161,6 +201,14 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
     <ol class="tracks" id="tracks"></ol>
   </section>
 
+  <section id="thoughtsSec" hidden>
+    <div class="section-head">
+      <h2>Pensamientos</h2>
+      <p class="note">Cosas cortas que pasan por la cabeza.</p>
+    </div>
+    <div class="thoughts" id="thoughts"></div>
+  </section>
+
   <section id="places" hidden>
     <div class="section-head">
       <h2>Nuestros lugares</h2>
@@ -169,8 +217,40 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="chips" id="chips"></div>
   </section>
 
-  <footer id="foot">hecho con amor</footer>
+  <footer id="foot">
+    <div>hecho con amor</div>
+    <div class="foot-row"><button class="linkbtn" type="button" id="editBtn">editar</button></div>
+  </footer>
 </div>
+
+<div class="editbar edit-only" id="editbar">
+  <span class="lbl">Modo edición</span>
+  <button class="btn primary" type="button" id="addMemBtn">+ Recuerdo</button>
+  <button class="btn primary" type="button" id="addThoughtBtn">+ Pensamiento</button>
+  <button class="btn" type="button" id="exitEditBtn">Salir</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="tokenDlg">
+  <form class="form" id="tokenForm">
+    <h3>Activar el modo edición</h3>
+    <p class="help">Para guardar cambios, la página necesita una llave de GitHub con permiso solo sobre este álbum. Se pega una vez y queda guardada únicamente en este dispositivo.</p>
+    <ol class="help">
+      <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+      <li>En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>angieyalejandro</b>.</li>
+      <li>En <b>Permissions → Repository permissions → Contents</b> elige <b>Read and write</b>.</li>
+      <li>Toca <b>Generate token</b>, cópiala y pégala aquí.</li>
+    </ol>
+    <label for="tokenInput">Llave de GitHub<input type="password" id="tokenInput" autocomplete="off" placeholder="github_pat_…" required></label>
+    <p class="err" id="tokenErr" role="alert"></p>
+    <div class="actions">
+      <button class="btn" type="button" id="tokenCancel">Cancelar</button>
+      <button class="btn primary" type="submit" id="tokenSave">Activar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="formDlg"><form class="form" id="dynForm"></form></dialog>
 
 <dialog id="viewer">
   <div class="v-media" id="vMedia"></div>
@@ -178,7 +258,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
     <h3 id="vTitle"></h3>
     <div class="when" id="vWhen"></div>
     <div class="text" id="vText"></div>
-    <div class="v-actions"><button class="btn" type="button" id="vClose">Cerrar</button></div>
+    <div class="v-actions"><button class="btn edit-only" type="button" id="vEdit">Editar</button> <button class="btn" type="button" id="vClose">Cerrar</button></div>
   </div>
 </dialog>
 
@@ -195,7 +275,8 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
   const mapsUrl = p => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p);
   const safeLink = u => /^https:\/\//i.test(u||"") ? u : "";
   const rot = s => { let h=0; for (const c of s) h=(h*31+c.charCodeAt(0))|0; return ((Math.abs(h)%7)-3)*0.7 + "deg"; };
-  const path = p => encodeURI(p);
+  const localMedia = new Map();  // ruta del repo -> URL local mientras GitHub Pages publica
+  const path = p => localMedia.get(p) || encodeURI(p);
 
   function mediaEl(p, opts={}){
     if (VIDEO.test(p)) { const v = el("video",{src:path(p)+"#t=0.1",playsInline:true,preload:"metadata"}); if(opts.controls) v.controls=true; else v.muted=true; return v; }
@@ -298,10 +379,12 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
   }
 
   /* Álbum */
+  const cardCarousels = [];
   function renderTimeline(){
+    cardCarousels.splice(0).forEach(c=>{ c.pause(); const k=carousels.indexOf(c); if(k>=0) carousels.splice(k,1); });
     const t=$("timeline"); t.textContent="";
     const rec = data.recuerdos||[];
-    if (!rec.length){ t.append(el("p",{className:"empty",textContent:"Todavía no hay recuerdos en el álbum. Se agregan en el archivo datos.json del repositorio."})); return; }
+    if (!rec.length){ t.append(el("p",{className:"empty",textContent:"Todavía no hay recuerdos en el álbum."})); return; }
     const NODATE = data.titulo_sin_fecha || "Sin fecha";
     const byYear = {};
     [...rec].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")).forEach(r=>{ const y=(r.fecha||"").slice(0,4)||NODATE; (byYear[y] ||= []).push(r); });
@@ -313,7 +396,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
         const ph=el("div",{className:"ph"}), fotos=r.fotos||[];
         let carousel=null;
         if (fotos.length>1 && r.carrusel){
-          carousel=makeCarousel(ph, fotos, r.titulo);
+          carousel=makeCarousel(ph, fotos, r.titulo); cardCarousels.push(carousel);
         } else if (fotos.length){
           ph.append(mediaEl(fotos[0],{alt:r.titulo}));
           if (fotos.length>1) ph.append(el("span",{className:"badge",textContent:"+"+(fotos.length-1)}));
@@ -402,6 +485,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
     const w=$("vWhen"); w.textContent=fmtDate(r.fecha)+(fotos.length>1?` · ${viewIdx+1} de ${fotos.length}`:"");
     if (r.lugar){ w.append(" · ", el("a",{href:mapsUrl(r.lugar),target:"_blank",rel:"noopener",textContent:r.lugar})); }
     $("vText").textContent=r.nota||"";
+    if ((data.recuerdos||[]).includes(r)) $("vEdit").style.removeProperty("display"); else $("vEdit").style.setProperty("display","none","important");
   }
   $("vClose").onclick=()=>$("viewer").close();
   $("viewer").addEventListener("close",()=>{ $("vMedia").textContent=""; });
@@ -412,7 +496,217 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
     if (e.key==="ArrowLeft"){viewIdx=(viewIdx-1+n)%n;drawViewer();}
   });
 
-  function renderAll(){ renderHeader(); renderDaily(); renderTimeline(); renderSongs(); renderPlaces(); }
+  function renderAll(){ renderHeader(); renderDaily(); renderTimeline(); renderSongs(); renderThoughts(); renderPlaces(); }
+
+  /* Pensamientos */
+  function renderThoughts(){
+    const box=$("thoughts"); box.textContent="";
+    const list=data.pensamientos||[];
+    $("thoughtsSec").hidden = !list.length && !editing;
+    $("thoughtsSec").classList.toggle("edit-only", !list.length);
+    [...list].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")).forEach(t=>{
+      const card=el("div",{className:"thought"});
+      card.style.setProperty("--r", rot((t.texto||"")+(t.fecha||"")));
+      card.append(el("p",{textContent:t.texto||""}), el("small",{textContent:[t.de?"— "+t.de:"", fmtDate(t.fecha)].filter(Boolean).join(" · ")}));
+      const del=el("button",{className:"btn small danger del edit-only",type:"button",textContent:"Borrar"});
+      del.onclick=()=>confirmTwice(del, ()=>save("Borrar pensamiento", [], d=>{
+        const i=(d.pensamientos||[]).findIndex(x=>x.texto===t.texto && x.fecha===t.fecha);
+        if (i<0) throw new Error("Ese pensamiento ya no está. Recarga la página.");
+        d.pensamientos.splice(i,1);
+      }));
+      card.append(del); box.append(card);
+    });
+    if (!list.length) box.append(el("p",{className:"note",textContent:"Todavía no hay pensamientos. Toca “+ Pensamiento” para escribir el primero."}));
+  }
+
+  /* ---------- Modo edición (solo con la llave de GitHub) ---------- */
+  const REPO = "alejomena9/angieyalejandro", BRANCH = "main", TOKEN_KEY = "album-github-token";
+  let editing = false;
+  const getToken = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
+  const setToken = t => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch {} };
+
+  async function gh(route, opts={}, token=getToken()){
+    const res = await fetch(`https://api.github.com/repos/${REPO}${route}`, {
+      ...opts,
+      headers: { "Accept":"application/vnd.github+json", "X-GitHub-Api-Version":"2022-11-28", "Authorization":`Bearer ${token}`, ...(opts.body?{"Content-Type":"application/json"}:{}) }
+    });
+    if (!res.ok){
+      const err = new Error(res.status===401 ? "La llave no es válida o se venció." : res.status===403||res.status===404 ? "La llave no tiene permiso para escribir en este álbum." : `GitHub respondió ${res.status}.`);
+      err.status = res.status; throw err;
+    }
+    return res.status===204 ? null : res.json();
+  }
+  const b64ToText = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,"")), c=>c.charCodeAt(0)));
+
+  let toastTimer=null;
+  function toast(msg, ms=4000){ const t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastTimer); if(ms) toastTimer=setTimeout(()=>t.hidden=true, ms); }
+
+  function confirmTwice(btn, fn){
+    if (btn.dataset.armed){ fn(); return; }
+    const label=btn.textContent; btn.dataset.armed="1"; btn.textContent="¿Seguro? Toca otra vez";
+    setTimeout(()=>{ delete btn.dataset.armed; btn.textContent=label; }, 4000);
+  }
+
+  /* Un solo commit con los archivos nuevos y el datos.json actualizado */
+  let saving = false;
+  async function save(message, files, mutate){
+    if (saving) return false; saving = true;
+    try {
+      toast(files.length ? `Subiendo ${files.length} archivo${files.length>1?"s":""}…` : "Guardando…", 0);
+      const blobs = [];
+      for (let i=0;i<files.length;i++){
+        if (files.length>1) toast(`Subiendo ${i+1} de ${files.length}…`, 0);
+        const b = await gh("/git/blobs",{method:"POST", body:JSON.stringify({content:files[i].base64, encoding:"base64"})});
+        blobs.push({path:files[i].path, mode:"100644", type:"blob", sha:b.sha});
+      }
+      toast("Guardando…", 0);
+      for (let attempt=0; attempt<3; attempt++){
+        const ref = await gh(`/git/ref/heads/${BRANCH}`);
+        const head = ref.object.sha;
+        const commit = await gh(`/git/commits/${head}`);
+        const file = await gh(`/contents/datos.json?ref=${head}`);
+        const d = JSON.parse(b64ToText(file.content));
+        mutate(d);
+        const tree = await gh("/git/trees",{method:"POST", body:JSON.stringify({base_tree:commit.tree.sha, tree:[...blobs, {path:"datos.json", mode:"100644", type:"blob", content:JSON.stringify(d,null,2)+"\n"}]})});
+        const next = await gh("/git/commits",{method:"POST", body:JSON.stringify({message, tree:tree.sha, parents:[head]})});
+        try { await gh(`/git/refs/heads/${BRANCH}`,{method:"PATCH", body:JSON.stringify({sha:next.sha})}); }
+        catch(e){ if (e.status===422 && attempt<2) continue; throw e; }
+        data = Object.assign(data, d); renderAll();
+        toast("Guardado. La página pública se actualiza en 1 o 2 minutos.", 6000);
+        return true;
+      }
+    } catch(e){
+      toast("No se pudo guardar: " + (e.message||"error de conexión") + (e.status===401?" Vuelve a pegar la llave.":""), 8000);
+      if (e.status===401) setToken("");
+      return false;
+    } finally { saving = false; }
+  }
+
+  /* Fotos: se reducen y se les quita la ubicación en el navegador. Videos: se suben tal cual. */
+  const MAX_VIDEO_MB = 25;
+  async function prepareFile(file, folder, n){
+    const stamp = Date.now().toString(36);
+    if (file.type.startsWith("video/")){
+      if (file.size > MAX_VIDEO_MB*1024*1024) throw new Error(`“${file.name}” pesa más de ${MAX_VIDEO_MB} MB. Recórtalo o mándamelo para comprimirlo.`);
+      const ext = (file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"") || "mp4";
+      const base64 = await new Promise((ok,ko)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(",")[1]); r.onerror=()=>ko(new Error("No se pudo leer el video.")); r.readAsDataURL(file); });
+      return { path:`${folder}/${stamp}-${n}.${ext}`, base64, url:URL.createObjectURL(file) };
+    }
+    let bmp;
+    try { bmp = await createImageBitmap(file, {imageOrientation:"from-image"}); }
+    catch { throw new Error(`No se pudo abrir “${file.name}”. Si es HEIC, conviértela a JPG o súbela desde el celular.`); }
+    const scale = Math.min(1, 2000/Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width=Math.round(bmp.width*scale); c.height=Math.round(bmp.height*scale);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    const blob = await new Promise(ok=>c.toBlob(ok,"image/jpeg",0.82));
+    const base64 = await new Promise(ok=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
+    return { path:`${folder}/${stamp}-${n}.jpg`, base64, url:URL.createObjectURL(blob) };
+  }
+  const slug = s => (s||"recuerdo").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40) || "recuerdo";
+  const DATE_RE = /^\d{4}(-\d{2}(-\d{2})?)?$/;
+
+  function field(label, input){ const l=el("label",{},[label]); l.append(input); return l; }
+
+  function openMemoryForm(orig){
+    const f=$("dynForm"); f.textContent="";
+    const title=el("input",{type:"text",id:"mTitle",required:true,maxLength:80,value:orig?.titulo||"",placeholder:"Nuestra primera cita"});
+    const date=el("input",{type:"text",id:"mDate",value:orig?.fecha||"",placeholder:"2026-05-14, 2026-05 o vacío",inputMode:"numeric"});
+    const place=el("input",{type:"text",id:"mPlace",maxLength:100,value:orig?.lugar||"",placeholder:"Ciudad, departamento, país"});
+    const note=el("textarea",{id:"mNote",maxLength:2000,value:orig?.nota||"",placeholder:"Lo que pasó ese día"});
+    const carr=el("input",{type:"checkbox",id:"mCarr",checked:!!orig?.carrusel});
+    const files=el("input",{type:"file",id:"mFiles",multiple:true,accept:"image/*,video/*"});
+    const thumbs=el("div",{className:"thumbs"});
+    const err=el("p",{className:"err",role:"alert"});
+    let kept=[...(orig?.fotos||[])], added=[];
+    function drawThumbs(){
+      thumbs.textContent="";
+      kept.forEach((p,i)=>{ const x=el("button",{type:"button",className:"x",textContent:"×",ariaLabel:"Quitar"}); x.onclick=()=>{kept.splice(i,1);drawThumbs();}; thumbs.append(el("div",{className:"thumb"},[mediaEl(p),x])); });
+      added.forEach((a,i)=>{ const m=a.file.type.startsWith("video/")?el("video",{src:a.preview,muted:true}):el("img",{src:a.preview,alt:""}); const x=el("button",{type:"button",className:"x",textContent:"×",ariaLabel:"Quitar"}); x.onclick=()=>{added.splice(i,1);drawThumbs();}; thumbs.append(el("div",{className:"thumb"},[m,x,el("span",{className:"new",textContent:"nueva"})])); });
+    }
+    files.onchange=()=>{ [...files.files].forEach(file=>added.push({file, preview:URL.createObjectURL(file)})); files.value=""; drawThumbs(); };
+    drawThumbs();
+    const del=el("button",{type:"button",className:"btn danger left",textContent:"Borrar recuerdo"});
+    const cancel=el("button",{type:"button",className:"btn",textContent:"Cancelar"});
+    const ok=el("button",{type:"submit",className:"btn primary",textContent:"Guardar"});
+    cancel.onclick=()=>$("formDlg").close();
+    del.onclick=()=>confirmTwice(del, async()=>{
+      ok.disabled=del.disabled=true;
+      const done = await save(`Borrar recuerdo: ${orig.titulo}`, [], d=>{ const i=findMemory(d,orig); d.recuerdos.splice(i,1); });
+      ok.disabled=del.disabled=false; if (done) $("formDlg").close();
+    });
+    f.append(el("h3",{textContent: orig ? "Editar recuerdo" : "Nuevo recuerdo"}),
+      field("Título", title), el("div",{className:"row2"},[field("Fecha", date), field("Lugar", place)]),
+      field("Nota", note), field("Fotos y videos", files),
+      el("p",{className:"help",textContent:`Las fotos se reducen y se les quita la ubicación antes de subirlas. Los videos se suben tal cual (máximo ${MAX_VIDEO_MB} MB); los .mov del iPhone pueden no verse en Android.`}),
+      thumbs, el("label",{className:"check"},[carr," Mostrar como carrusel automático"]), err,
+      el("div",{className:"actions"},[orig?del:null, cancel, ok]));
+    f.onsubmit=async e=>{
+      e.preventDefault(); err.textContent="";
+      const t=title.value.trim(), fe=date.value.trim();
+      if (!t){ err.textContent="Ponle un título al recuerdo."; return; }
+      if (fe && !DATE_RE.test(fe)){ err.textContent="Escribe la fecha como 2026-05-14, o solo año y mes: 2026-05."; return; }
+      ok.disabled=true;
+      try {
+        const folder = (orig?.fotos||[]).map(p=>p.slice(0,p.lastIndexOf("/"))).find(x=>x.startsWith("fotos/")) || `fotos/${fe?fe+"-":""}${slug(t)}`;
+        const prepared=[];
+        for (let i=0;i<added.length;i++){ toast(`Preparando ${i+1} de ${added.length}…`,0); prepared.push(await prepareFile(added[i].file, folder, i+1)); }
+        const newPaths = prepared.map(x=>x.path);
+        const done = await save(orig ? `Editar recuerdo: ${t}` : `Nuevo recuerdo: ${t}`, prepared, d=>{
+          d.recuerdos ||= [];
+          const rec = { titulo:t, fecha:fe, lugar:place.value.trim(), nota:note.value.trim(), fotos:[...kept, ...newPaths] };
+          if (carr.checked) rec.carrusel = true;
+          if (orig){ const i=findMemory(d,orig); d.recuerdos[i] = rec; } else d.recuerdos.push(rec);
+        });
+        if (done){ prepared.forEach(x=>localMedia.set(x.path, x.url)); renderAll(); $("formDlg").close(); }
+      } catch(e2){ err.textContent=e2.message; toast(e2.message, 6000); }
+      ok.disabled=false;
+    };
+    $("formDlg").showModal();
+  }
+  function findMemory(d, orig){
+    const i=(d.recuerdos||[]).findIndex(r=>r.titulo===orig.titulo && (r.fecha||"")===(orig.fecha||""));
+    if (i<0) throw new Error("Ese recuerdo cambió desde otro dispositivo. Recarga la página.");
+    return i;
+  }
+
+  function openThoughtForm(){
+    const f=$("dynForm"); f.textContent="";
+    const [a,b] = data.nombres||["Angie","Alejandro"];
+    const text=el("textarea",{id:"tText",maxLength:280,required:true,placeholder:"Hoy me acordé de…"});
+    const count=el("p",{className:"help",textContent:"0 / 280"});
+    text.oninput=()=>count.textContent=`${text.value.length} / 280`;
+    const who=el("select",{id:"tWho"},[el("option",{value:b,textContent:b}), el("option",{value:a,textContent:a})]);
+    const err=el("p",{className:"err",role:"alert"});
+    const cancel=el("button",{type:"button",className:"btn",textContent:"Cancelar"}); cancel.onclick=()=>$("formDlg").close();
+    const ok=el("button",{type:"submit",className:"btn primary",textContent:"Guardar"});
+    f.append(el("h3",{textContent:"Nuevo pensamiento"}), field("Pensamiento", text), count, field("De", who), err, el("div",{className:"actions"},[cancel, ok]));
+    f.onsubmit=async e=>{
+      e.preventDefault(); const t=text.value.trim(); if(!t){ err.textContent="Escribe algo corto."; return; }
+      ok.disabled=true;
+      const now=new Date(), fecha=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+      const done = await save("Nuevo pensamiento", [], d=>{ (d.pensamientos ||= []).push({texto:t, de:who.value, fecha}); });
+      ok.disabled=false; if (done) $("formDlg").close();
+    };
+    $("formDlg").showModal(); text.focus();
+  }
+
+  function setEditing(on){ editing=on; document.body.classList.toggle("editing", on); renderThoughts(); }
+  $("editBtn").onclick=()=>{ if (getToken()) setEditing(true); else { $("tokenErr").textContent=""; $("tokenInput").value=""; $("tokenDlg").showModal(); } };
+  $("tokenCancel").onclick=()=>$("tokenDlg").close();
+  $("tokenForm").onsubmit=async e=>{
+    e.preventDefault(); const t=$("tokenInput").value.trim(); if(!t) return;
+    $("tokenSave").disabled=true; $("tokenErr").textContent="Revisando la llave…";
+    try {
+      const repo = await gh("", {}, t);
+      if (!repo.permissions?.push) throw new Error("La llave no tiene permiso de escritura (Contents: Read and write).");
+      setToken(t); $("tokenDlg").close(); setEditing(true); toast("Modo edición activado en este dispositivo.");
+    } catch(err){ $("tokenErr").textContent = err.message; }
+    $("tokenSave").disabled=false;
+  };
+  $("exitEditBtn").onclick=()=>setEditing(false);
+  $("addMemBtn").onclick=()=>openMemoryForm(null);
+  $("addThoughtBtn").onclick=()=>openThoughtForm();
+  $("vEdit").onclick=()=>{ const r=viewing; $("viewer").close(); if (r && (data.recuerdos||[]).includes(r)) openMemoryForm(r); };
 
   renderDaily(); scheduleDaily();
   fetch("datos.json",{cache:"no-store"})
