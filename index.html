@@ -59,6 +59,13 @@ button{font:inherit;color:inherit}
 .polaroid:hover{transform:rotate(0) translateY(-4px)}
 .ph{aspect-ratio:4/5;max-width:100%;background:var(--rose-soft);overflow:hidden;position:relative;display:grid;place-items:center}
 .ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.ph.carousel .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.ph.carousel .slide.on{opacity:1}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px;z-index:2;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.4)}
+.dots i.on{background:#fff}
+.ph .badge{z-index:2}
+.ph.carousel .badge{top:8px;bottom:auto}
 .ph .ph-empty{font-family:var(--f-hand);font-size:1.6rem;color:var(--rose);padding:20px;text-align:center}
 .badge{position:absolute;right:8px;bottom:8px;background:rgba(20,10,15,.65);color:#fff;font-size:.75rem;padding:2px 8px;border-radius:999px}
 .cap{font-family:var(--f-hand);font-size:1.5rem;line-height:1.15}
@@ -294,13 +301,16 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
         const card=el("button",{className:"polaroid",type:"button"});
         card.style.setProperty("--r", rot((r.titulo||"")+(r.fecha||"")));
         const ph=el("div",{className:"ph"}), fotos=r.fotos||[];
-        if (fotos.length){
+        let carousel=null;
+        if (fotos.length>1 && r.carrusel){
+          carousel=makeCarousel(ph, fotos, r.titulo);
+        } else if (fotos.length){
           ph.append(mediaEl(fotos[0],{alt:r.titulo}));
           if (fotos.length>1) ph.append(el("span",{className:"badge",textContent:"+"+(fotos.length-1)}));
           else if (VIDEO.test(fotos[0])) ph.append(el("span",{className:"badge",textContent:"▶ video"}));
         } else ph.append(el("div",{className:"ph-empty",textContent:r.titulo}));
         card.append(ph, el("div",{className:"cap",textContent:r.titulo||""}), el("div",{className:"meta"},[el("span",{textContent:fmtDate(r.fecha)}), el("span",{textContent:r.lugar||""})]));
-        card.addEventListener("click",()=>openViewer(r));
+        card.addEventListener("click",()=>openViewer(r, carousel ? carousel.index() : 0));
         grid.append(card);
       });
       t.append(el("section",{className:"year"},[el("h2",{textContent:y, className: y===NODATE ? "nodate" : ""}), grid]));
@@ -338,7 +348,34 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
   }
 
   /* Visor */
-  function openViewer(r){ viewing=r; viewIdx=0; drawViewer(); $("viewer").showModal(); }
+  function openViewer(r, start=0){ viewing=r; viewIdx=start; drawViewer(); $("viewer").showModal(); }
+
+  /* Carrusel automático en la tarjeta */
+  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const carousels = [];
+  function makeCarousel(ph, fotos, alt){
+    ph.classList.add("carousel");
+    const slides = fotos.map((f,i)=>{ const m=mediaEl(f,{alt}); m.classList.add("slide"); if(i===0) m.classList.add("on"); if(m.tagName==="VIDEO"){ m.loop=false; } ph.append(m); return m; });
+    const dots = el("div",{className:"dots"}, fotos.map((_,i)=>el("i",{className:i===0?"on":""})));
+    const count = el("span",{className:"badge",textContent:`1 / ${fotos.length}`});
+    ph.append(dots, count);
+    let i=0, timer=null;
+    function show(n){
+      const prev=slides[i]; prev.classList.remove("on"); dots.children[i].classList.remove("on"); if(prev.tagName==="VIDEO") prev.pause();
+      i=(n+slides.length)%slides.length;
+      const cur=slides[i]; cur.classList.add("on"); dots.children[i].classList.add("on"); count.textContent=`${i+1} / ${slides.length}`;
+      schedule();
+    }
+    function schedule(){
+      clearTimeout(timer); if (REDUCED || document.hidden) return;
+      const cur=slides[i];
+      if (cur.tagName==="VIDEO"){ cur.currentTime=0; cur.play().catch(()=>{}); timer=setTimeout(()=>show(i+1), Math.min(((cur.duration||6)*1000)+300, 9000)); }
+      else timer=setTimeout(()=>show(i+1), 3500);
+    }
+    const c={ index:()=>i, resume:schedule, pause:()=>{ clearTimeout(timer); slides.forEach(s=>s.tagName==="VIDEO"&&s.pause()); } };
+    carousels.push(c); schedule(); return c;
+  }
+  document.addEventListener("visibilitychange",()=>carousels.forEach(c=> document.hidden ? c.pause() : c.resume()));
   function drawViewer(){
     const r=viewing, fotos=r.fotos||[], box=$("vMedia"); box.textContent=""; box.hidden=!fotos.length;
     if (fotos.length){

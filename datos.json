@@ -112,7 +112,8 @@
         "fotos/ella/6.jpg",
         "fotos/ella/7.jpg",
         "fotos/ella/video2.mp4"
-      ]
+      ],
+      "carrusel": true
     },
     {
       "titulo": "Fin de año",
