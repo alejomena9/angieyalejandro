@@ -10,7 +10,7 @@
     {
       "titulo": "Paseo al lago",
       "fecha": "2026-01",
-      "lugar": "Guavio, Cundinamarca, Colombia",
+      "lugar": "Prado, Tolima, Colombia",
       "nota": "",
       "fotos": [
         "fotos/2026-01-paseo-al-lago/2.jpg",
@@ -121,7 +121,7 @@
       "fotos": [
         "fotos/2025-12-31-fin-de-ano/video.mp4"
       ],
-      "lugar": "Guavio, Cundinamarca, Colombia",
+      "lugar": "Prado, Tolima, Colombia",
       "nota": ""
     },
     {
@@ -236,7 +236,7 @@
   "frases_propias": [],
   "lugares": [
     "Villavicencio, Meta, Colombia",
-    "Guavio, Cundinamarca, Colombia"
+    "Prado, Tolima, Colombia"
   ],
   "titulo_sin_fecha": "Mi mente 24/7"
 }
