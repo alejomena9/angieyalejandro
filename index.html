@@ -189,7 +189,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
   const path = p => encodeURI(p);
 
   function mediaEl(p, opts={}){
-    if (VIDEO.test(p)) { const v = el("video",{src:path(p),playsInline:true,preload:"metadata"}); if(opts.controls) v.controls=true; else v.muted=true; return v; }
+    if (VIDEO.test(p)) { const v = el("video",{src:path(p)+"#t=0.1",playsInline:true,preload:"metadata"}); if(opts.controls) v.controls=true; else v.muted=true; return v; }
     return el("img",{src:path(p),alt:opts.alt||"",loading:"lazy"});
   }
 

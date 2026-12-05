@@ -37,7 +37,9 @@
       "nota": "Nuestra primera Navidad juntos.",
       "fotos": [
         "fotos/noche-de-blanco/1.jpg",
-        "fotos/noche-de-blanco/2.jpg"
+        "fotos/noche-de-blanco/2.jpg",
+        "fotos/noche-de-blanco/baile.mp4",
+        "fotos/noche-de-blanco/risas.mp4"
       ]
     },
     {
@@ -64,7 +66,8 @@
       "lugar": "",
       "nota": "",
       "fotos": [
-        "fotos/desayuno-juntos/1.jpg"
+        "fotos/desayuno-juntos/1.jpg",
+        "fotos/desayuno-juntos/2.jpg"
       ]
     },
     {
@@ -100,8 +103,84 @@
       "lugar": "",
       "nota": "",
       "fotos": [
-        "fotos/ella/1.jpg"
+        "fotos/ella/1.jpg",
+        "fotos/ella/video.mp4"
       ]
+    },
+    {
+      "titulo": "Fin de año",
+      "fecha": "2025-12-31",
+      "fotos": [
+        "fotos/2025-12-31-fin-de-ano/video.mp4"
+      ],
+      "lugar": "",
+      "nota": ""
+    },
+    {
+      "titulo": "Concierto en el Movistar Arena",
+      "fecha": "",
+      "lugar": "Movistar Arena, Bogotá",
+      "fotos": [
+        "fotos/concierto-movistar-arena/1.jpg",
+        "fotos/concierto-movistar-arena/2.jpg"
+      ],
+      "nota": ""
+    },
+    {
+      "titulo": "Noche en la finca",
+      "fecha": "",
+      "fotos": [
+        "fotos/noche-en-la-finca/1.jpg"
+      ],
+      "lugar": "",
+      "nota": ""
+    },
+    {
+      "titulo": "Día de piscina",
+      "fecha": "",
+      "fotos": [
+        "fotos/dia-de-piscina/1.jpg"
+      ],
+      "lugar": "",
+      "nota": ""
+    },
+    {
+      "titulo": "Así se verían nuestros hijos",
+      "fecha": "",
+      "fotos": [
+        "fotos/nuestros-hijos/1.jpg",
+        "fotos/nuestros-hijos/2.jpg",
+        "fotos/nuestros-hijos/3.jpg"
+      ],
+      "lugar": "",
+      "nota": ""
+    },
+    {
+      "titulo": "Beso en el espejo",
+      "fecha": "",
+      "fotos": [
+        "fotos/beso-en-el-espejo/1.jpg"
+      ],
+      "lugar": "",
+      "nota": ""
+    },
+    {
+      "titulo": "Comida en Moe's",
+      "fecha": "",
+      "fotos": [
+        "fotos/comida-en-moes/1.jpg"
+      ],
+      "lugar": "",
+      "nota": ""
+    },
+    {
+      "titulo": "En la cancha",
+      "fecha": "",
+      "fotos": [
+        "fotos/en-la-cancha/video.mp4"
+      ],
+      "lugar": "",
+      "nota": ""
     }
   ],
   "canciones": [],
