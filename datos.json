@@ -183,7 +183,16 @@
       "nota": ""
     }
   ],
-  "canciones": [],
+  "canciones": [
+    {
+      "cancion": "Ángel",
+      "artista": "Grupo Frontera y Romeo Santos",
+      "de": "",
+      "fecha": "",
+      "link": "https://open.spotify.com/track/4JtKlgBLKHtRTqixKHrrw8",
+      "porque": ""
+    }
+  ],
   "frases_propias": [],
   "lugares": [
     "Villavicencio, Meta, Colombia",
