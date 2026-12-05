@@ -3,20 +3,20 @@
     "Angie",
     "Alejandro"
   ],
-  "inicio": "",
+  "inicio": "2026-01-07",
   "portada": "fotos/561280B2-3E3D-4AF8-918E-B3ECDC26148F.png",
   "portada_texto": "nosotros",
   "recuerdos": [
     {
       "titulo": "Paseo al lago",
-      "fecha": "2025-12-30",
+      "fecha": "2026-01",
       "lugar": "",
       "nota": "",
       "fotos": [
-        "fotos/2025-12-30-paseo-al-lago/2.jpg",
-        "fotos/2025-12-30-paseo-al-lago/3.jpg",
-        "fotos/2025-12-30-paseo-al-lago/1.jpg",
-        "fotos/2025-12-30-paseo-al-lago/4.jpg"
+        "fotos/2026-01-paseo-al-lago/2.jpg",
+        "fotos/2026-01-paseo-al-lago/3.jpg",
+        "fotos/2026-01-paseo-al-lago/1.jpg",
+        "fotos/2026-01-paseo-al-lago/4.jpg"
       ]
     },
     {
@@ -25,16 +25,16 @@
       "lugar": "Bluegrass Distillers, Kentucky",
       "nota": "",
       "fotos": [
-        "fotos/2026-05-14-dia-de-destileria/1.jpg",
-        "fotos/2026-05-14-dia-de-destileria/2.jpg",
-        "fotos/2026-05-14-dia-de-destileria/3.jpg"
+        "fotos/2026-05-dia-de-destileria/1.jpg",
+        "fotos/2026-05-dia-de-destileria/2.jpg",
+        "fotos/2026-05-dia-de-destileria/3.jpg"
       ]
     },
     {
       "titulo": "Noche de blanco",
-      "fecha": "",
+      "fecha": "2025-12-24",
       "lugar": "",
-      "nota": "",
+      "nota": "Nuestra primera Navidad juntos.",
       "fotos": [
         "fotos/noche-de-blanco/1.jpg",
         "fotos/noche-de-blanco/2.jpg"
@@ -42,9 +42,9 @@
     },
     {
       "titulo": "La cascada",
-      "fecha": "",
+      "fecha": "2026-01-07",
       "lugar": "",
-      "nota": "",
+      "nota": "El día que te pedí que fueras mi novia.",
       "fotos": [
         "fotos/la-cascada/1.jpg"
       ]
@@ -60,7 +60,7 @@
     },
     {
       "titulo": "Desayuno juntos",
-      "fecha": "",
+      "fecha": "2026-09-07",
       "lugar": "",
       "nota": "",
       "fotos": [
@@ -69,7 +69,7 @@
     },
     {
       "titulo": "Nuestros ositos",
-      "fecha": "",
+      "fecha": "2026-09-09",
       "lugar": "",
       "nota": "",
       "fotos": [
@@ -78,7 +78,7 @@
     },
     {
       "titulo": "Lavándonos los dientes",
-      "fecha": "",
+      "fecha": "2026-01",
       "lugar": "",
       "nota": "",
       "fotos": [
@@ -87,7 +87,7 @@
     },
     {
       "titulo": "Corte de pelo en casa",
-      "fecha": "",
+      "fecha": "2026-05",
       "lugar": "",
       "nota": "",
       "fotos": [
