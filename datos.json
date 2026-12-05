@@ -189,7 +189,7 @@
       "artista": "Grupo Frontera y Romeo Santos",
       "de": "",
       "fecha": "",
-      "link": "https://open.spotify.com/track/4JtKlgBLKHtRTqixKHrrw8",
+      "link": "https://open.spotify.com/search/%C3%81ngel%20Grupo%20Frontera%20Romeo%20Santos",
       "porque": ""
     },
     {
@@ -198,6 +198,22 @@
       "de": "",
       "fecha": "",
       "link": "https://open.spotify.com/search/mi%20refe%20Be%C3%A9le",
+      "porque": ""
+    },
+    {
+      "cancion": "De Mí Para Ti",
+      "artista": "Jay Wheeler",
+      "de": "",
+      "fecha": "",
+      "link": "https://open.spotify.com/search/De%20Mi%20Para%20Ti%20Jay%20Wheeler",
+      "porque": ""
+    },
+    {
+      "cancion": "Eres Tú",
+      "artista": "Maisak",
+      "de": "",
+      "fecha": "",
+      "link": "https://open.spotify.com/search/Eres%20Tu%20Maisak",
       "porque": ""
     }
   ],
