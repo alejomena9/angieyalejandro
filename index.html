@@ -39,7 +39,9 @@ button{font:inherit;color:inherit}
 .hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.95}
 .hero h1 .amp{display:block;color:var(--rose);font-family:var(--f-hand);font-size:.75em;line-height:1;margin:.05em 0}
 .cover{margin:0;justify-self:center;width:min(380px,100%);background:var(--card);padding:14px 14px 52px;box-shadow:0 24px 50px -20px var(--shadow),0 1px 2px var(--shadow);transform:rotate(2.5deg);position:relative}
-.cover img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.cover img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.cover .cover-frame{cursor:pointer}
+.cover .badge{display:none}
 .cover figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--f-hand);font-size:1.6rem;color:var(--ink)}
 .counter .num{font-family:var(--f-display);font-size:clamp(2.8rem,8vw,4.4rem);line-height:1;color:var(--rose);font-variant-numeric:tabular-nums}
 .counter .lbl{font-family:var(--f-hand);font-size:1.5rem;color:var(--muted)}
@@ -274,7 +276,15 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
     const [a,b] = data.nombres || ["Angie","Alejandro"];
     const h=$("names"); h.textContent=""; h.append(a||"", el("span",{className:"amp",textContent:"&"}), b||"");
     document.title = `${a} & ${b}`;
-    if (data.portada){ $("coverImg").src = path(data.portada); $("coverImg").alt = `${a} y ${b}`; $("cover").hidden=false; }
+    const portada = [].concat(data.portada||[]).filter(Boolean);
+    if (portada.length===1){ $("coverImg").src = path(portada[0]); $("coverImg").alt = `${a} y ${b}`; $("cover").hidden=false; }
+    else if (portada.length>1 && !$("cover").dataset.built){
+      $("cover").dataset.built="1"; $("coverImg").remove();
+      const frame=el("div",{className:"ph cover-frame"}); $("cover").prepend(frame);
+      const c=makeCarousel(frame, portada, `${a} y ${b}`);
+      frame.addEventListener("click",()=>openViewer({titulo:$("coverCap").textContent, fotos:portada}, c.index()));
+      $("cover").hidden=false;
+    }
     if (data.portada_texto) $("coverCap").textContent = data.portada_texto;
     renderCounter();
     const rec = data.recuerdos||[];
