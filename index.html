@@ -133,6 +133,8 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
 .pop a{color:var(--muted);font-size:.8rem}
 .leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
 .leaflet-interactive:focus:not(:focus-visible){outline:none}
+#map .leaflet-tile-pane{filter:saturate(.55) sepia(.12)}
+#map.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.5)}
 @media (max-width:720px){#map{height:320px}}
 
 /* Pensamientos */
@@ -472,10 +474,11 @@ body.editing{padding-bottom:84px}
   const isDark = () => document.documentElement.dataset.theme==="dark" || (document.documentElement.dataset.theme!=="light" && matchMedia("(prefers-color-scheme: dark)").matches);
   function setTiles(){
     if (!map) return; if (tiles) tiles.remove();
-    tiles = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${isDark()?"dark_all":"light_all"}/{z}/{x}/{y}{r}.png`, {
-      subdomains:"abcd", maxZoom:18,
-      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+    tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom:18,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
     }).addTo(map);
+    $("map").classList.toggle("dark", isDark());
   }
   let zoneBounds={};
   function renderMap(counts){
@@ -486,6 +489,9 @@ body.editing{padding-bottom:84px}
       map = L.map("map",{scrollWheelZoom:false, worldCopyJump:true});
       setTiles(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", setTiles);
       markerLayer = L.layerGroup().addTo(map);
+      // Vuelve a encuadrar cuando el mapa ya tiene su tamaño real (al cargar y al girar el celular)
+      let lastW = 0;
+      new ResizeObserver(()=>{ const w=$("map").offsetWidth; if (!w || Math.abs(w-lastW)<2) return; lastW=w; map.invalidateSize(); fitZone(currentZone(), false); }).observe($("map"));
     }
     markerLayer.clearLayers();
     const rose = getComputedStyle(document.documentElement).getPropertyValue("--rose").trim() || "#b03a5b";
@@ -508,9 +514,9 @@ body.editing{padding-bottom:84px}
     zoneBounds={all, co:co.length?L.latLngBounds(co):null, us:us.length?L.latLngBounds(us):null};
     [...$("mapZones").querySelectorAll("button")].forEach(b=>b.hidden=!zoneBounds[b.dataset.zone]);
     if (!co.length || !us.length) $("mapZones").hidden=true;
-    const cur=$("mapZones").querySelector('[aria-pressed="true"]')?.dataset.zone||"all";
-    fitZone(zoneBounds[cur]?cur:"all", false);
+    fitZone(currentZone(), false);
   }
+  const currentZone = () => { const z=$("mapZones").querySelector('[aria-pressed="true"]')?.dataset.zone||"all"; return zoneBounds[z] ? z : "all"; };
   function fitZone(z, animate=true){
     const b=zoneBounds[z]; if(!b||!map) return;
     map.invalidateSize();
