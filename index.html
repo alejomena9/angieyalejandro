@@ -285,9 +285,10 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
     const t=$("timeline"); t.textContent="";
     const rec = data.recuerdos||[];
     if (!rec.length){ t.append(el("p",{className:"empty",textContent:"Todavía no hay recuerdos en el álbum. Se agregan en el archivo datos.json del repositorio."})); return; }
+    const NODATE = data.titulo_sin_fecha || "Sin fecha";
     const byYear = {};
-    [...rec].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")).forEach(r=>{ const y=(r.fecha||"").slice(0,4)||"Sin fecha"; (byYear[y] ||= []).push(r); });
-    Object.keys(byYear).sort((a,b)=> a==="Sin fecha" ? 1 : b==="Sin fecha" ? -1 : b.localeCompare(a)).forEach(y=>{
+    [...rec].sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")).forEach(r=>{ const y=(r.fecha||"").slice(0,4)||NODATE; (byYear[y] ||= []).push(r); });
+    Object.keys(byYear).sort((a,b)=> a===NODATE ? 1 : b===NODATE ? -1 : b.localeCompare(a)).forEach(y=>{
       const grid=el("div",{className:"grid"});
       byYear[y].forEach(r=>{
         const card=el("button",{className:"polaroid",type:"button"});
@@ -302,7 +303,7 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
         card.addEventListener("click",()=>openViewer(r));
         grid.append(card);
       });
-      t.append(el("section",{className:"year"},[el("h2",{textContent:y, className: y==="Sin fecha" ? "nodate" : ""}), grid]));
+      t.append(el("section",{className:"year"},[el("h2",{textContent:y, className: y===NODATE ? "nodate" : ""}), grid]));
     });
   }
 
