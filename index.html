@@ -6,6 +6,8 @@
 <title>Angie &amp; Alejandro</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;700&family=Caveat:wght@500;700&display=swap">
 <style>
 /* Layout: portada con la foto de los dos, contador y frase del día; luego álbum por año, playlist y lugares */
@@ -117,6 +119,22 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
   .year{grid-template-columns:1fr;gap:12px}.year>h2{position:static}
   .track{grid-template-columns:36px 1fr}.track .ops{grid-column:2}
 }
+/* Mapa */
+.map-wrap{margin-top:18px;position:relative;border:1px solid var(--line);background:var(--card);box-shadow:0 12px 30px -18px var(--shadow)}
+#map{height:420px;width:100%;background:var(--rose-soft)}
+.map-zones{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.map-zones .btn[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:var(--card)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--ink)}
+.leaflet-popup-content{margin:12px 14px;font:14px/1.4 var(--f-body)}
+.pop h4{margin:0 0 6px;font:400 1.05rem var(--f-display)}
+.pop ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pop button{background:none;border:0;padding:0;color:var(--rose);font:500 .9rem var(--f-body);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:2px}
+.pop small{color:var(--muted)}
+.pop a{color:var(--muted);font-size:.8rem}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.leaflet-interactive:focus:not(:focus-visible){outline:none}
+@media (max-width:720px){#map{height:320px}}
+
 /* Pensamientos */
 .thoughts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:20px}
 .thought{position:relative;background:var(--rose-soft);padding:18px 18px 14px;transform:rotate(var(--r,0deg));box-shadow:0 8px 20px -12px var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -212,8 +230,15 @@ body.editing{padding-bottom:84px}
   <section id="places" hidden>
     <div class="section-head">
       <h2>Nuestros lugares</h2>
-      <p class="note">Toca un lugar para abrirlo en Google Maps.</p>
+      <p class="note">Toca un punto del mapa para ver los recuerdos de ese lugar.</p>
     </div>
+    <div class="map-zones" id="mapZones" hidden>
+      <button class="btn" type="button" data-zone="all" aria-pressed="true">Todos</button>
+      <button class="btn" type="button" data-zone="co" aria-pressed="false">Colombia</button>
+      <button class="btn" type="button" data-zone="us" aria-pressed="false">Estados Unidos</button>
+    </div>
+    <div class="map-wrap" id="mapWrap" hidden><div id="map" role="region" aria-label="Mapa de nuestros lugares"></div></div>
+    <p class="note" style="margin-top:18px">Abrir en Google Maps:</p>
     <div class="chips" id="chips"></div>
   </section>
 
@@ -438,7 +463,61 @@ body.editing{padding-bottom:84px}
     const chips=$("chips"); chips.textContent="";
     [...counts.values()].sort((a,b)=>b.n-a.n).forEach(({name,n})=>chips.append(el("a",{className:"chip",href:mapsUrl(name),target:"_blank",rel:"noopener"},[el("span",{textContent:"📍 "+name}), n?el("small",{textContent:n}):null])));
     $("places").hidden = counts.size===0;
+    renderMap(counts);
   }
+
+  /* Mapa */
+  let map=null, markerLayer=null, tiles=null;
+  const coordsOf = name => { const c=data.coordenadas||{}; const k=Object.keys(c).find(x=>x.trim().toLowerCase()===name.trim().toLowerCase()); return k ? c[k] : null; };
+  const isDark = () => document.documentElement.dataset.theme==="dark" || (document.documentElement.dataset.theme!=="light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  function setTiles(){
+    if (!map) return; if (tiles) tiles.remove();
+    tiles = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${isDark()?"dark_all":"light_all"}/{z}/{x}/{y}{r}.png`, {
+      subdomains:"abcd", maxZoom:18,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+    }).addTo(map);
+  }
+  let zoneBounds={};
+  function renderMap(counts){
+    if (!window.L) return;
+    const pts=[...counts.values()].map(p=>({...p, ll:coordsOf(p.name)})).filter(p=>p.ll);
+    $("mapWrap").hidden = $("mapZones").hidden = !pts.length; if (!pts.length) return;
+    if (!map){
+      map = L.map("map",{scrollWheelZoom:false, worldCopyJump:true});
+      setTiles(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", setTiles);
+      markerLayer = L.layerGroup().addTo(map);
+    }
+    markerLayer.clearLayers();
+    const rose = getComputedStyle(document.documentElement).getPropertyValue("--rose").trim() || "#b03a5b";
+    pts.forEach(p=>{
+      const recs=(data.recuerdos||[]).filter(r=>(r.lugar||"").trim().toLowerCase()===p.name.trim().toLowerCase())
+        .sort((a,b)=>(a.fecha||"9").localeCompare(b.fecha||"9"));
+      const m=L.circleMarker(p.ll,{radius:7+Math.min(recs.length,4)*2, color:"#fff", weight:2, fillColor:rose, fillOpacity:.92});
+      const box=el("div",{className:"pop"},[el("h4",{textContent:p.name})]);
+      if (recs.length){
+        const ul=el("ul");
+        recs.forEach(r=>{ const b=el("button",{type:"button",textContent:r.titulo}); b.onclick=()=>{ map.closePopup(); openViewer(r); }; ul.append(el("li",{},[b, r.fecha?el("small",{textContent:" · "+fmtDate(r.fecha)}):null])); });
+        box.append(ul);
+      } else box.append(el("small",{textContent:"Todavía sin recuerdos aquí."}));
+      box.append(el("div",{style:"margin-top:8px"},[el("a",{href:mapsUrl(p.name),target:"_blank",rel:"noopener",textContent:"Abrir en Google Maps"})]));
+      m.bindPopup(box,{maxWidth:260}); m.bindTooltip(p.name.split(",")[0],{direction:"top",offset:[0,-8]});
+      markerLayer.addLayer(m);
+    });
+    const all=L.latLngBounds(pts.map(p=>p.ll));
+    const co=pts.filter(p=>/colombia/i.test(p.name)).map(p=>p.ll), us=pts.filter(p=>!/colombia/i.test(p.name)).map(p=>p.ll);
+    zoneBounds={all, co:co.length?L.latLngBounds(co):null, us:us.length?L.latLngBounds(us):null};
+    [...$("mapZones").querySelectorAll("button")].forEach(b=>b.hidden=!zoneBounds[b.dataset.zone]);
+    if (!co.length || !us.length) $("mapZones").hidden=true;
+    const cur=$("mapZones").querySelector('[aria-pressed="true"]')?.dataset.zone||"all";
+    fitZone(zoneBounds[cur]?cur:"all", false);
+  }
+  function fitZone(z, animate=true){
+    const b=zoneBounds[z]; if(!b||!map) return;
+    map.invalidateSize();
+    map.fitBounds(b.pad(z==="all"?0.15:0.35),{maxZoom:z==="all"?6:10, animate});
+    $("mapZones").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", String(x.dataset.zone===z)));
+  }
+  $("mapZones").addEventListener("click",e=>{ const b=e.target.closest("button[data-zone]"); if(b) fitZone(b.dataset.zone); });
 
   /* Visor */
   function openViewer(r, start=0){ viewing=r; viewIdx=start; drawViewer(); $("viewer").showModal(); }
@@ -651,10 +730,13 @@ body.editing{padding-bottom:84px}
         const prepared=[];
         for (let i=0;i<added.length;i++){ toast(`Preparando ${i+1} de ${added.length}…`,0); prepared.push(await prepareFile(added[i].file, folder, i+1)); }
         const newPaths = prepared.map(x=>x.path);
+        const lugar = place.value.trim(); let ll=null;
+        if (lugar && !coordsOf(lugar)){ toast("Buscando el lugar en el mapa…",0); ll = await geocode(lugar); if(!ll) toast(`No encontré “${lugar}” en el mapa; el recuerdo se guarda igual.`,5000); }
         const done = await save(orig ? `Editar recuerdo: ${t}` : `Nuevo recuerdo: ${t}`, prepared, d=>{
           d.recuerdos ||= [];
           const rec = { titulo:t, fecha:fe, lugar:place.value.trim(), nota:note.value.trim(), fotos:[...kept, ...newPaths] };
           if (carr.checked) rec.carrusel = true;
+          if (ll) (d.coordenadas ||= {})[lugar] = ll;
           if (orig){ const i=findMemory(d,orig); d.recuerdos[i] = rec; } else d.recuerdos.push(rec);
         });
         if (done){ prepared.forEach(x=>localMedia.set(x.path, x.url)); renderAll(); $("formDlg").close(); }
@@ -662,6 +744,14 @@ body.editing{padding-bottom:84px}
       ok.disabled=false;
     };
     $("formDlg").showModal();
+  }
+  async function geocode(q){
+    try {
+      const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),6000);
+      const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(q),{signal:ctl.signal,headers:{"Accept-Language":"es"}});
+      clearTimeout(t); const j=await r.json();
+      return j[0] ? [Math.round(+j[0].lat*1e4)/1e4, Math.round(+j[0].lon*1e4)/1e4] : null;
+    } catch { return null; }
   }
   function findMemory(d, orig){
     const i=(d.recuerdos||[]).findIndex(r=>r.titulo===orig.titulo && (r.fecha||"")===(orig.fecha||""));

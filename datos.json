@@ -244,5 +244,47 @@
     "Villavicencio, Meta, Colombia",
     "Prado, Tolima, Colombia"
   ],
-  "titulo_sin_fecha": "Mi mente 24/7"
+  "titulo_sin_fecha": "Mi mente 24/7",
+  "coordenadas": {
+    "Bluegrass Distillers, Midway, Kentucky, USA": [
+      38.1509,
+      -84.6841
+    ],
+    "Cincinnati, Ohio, USA": [
+      39.1031,
+      -84.512
+    ],
+    "Georgetown, Kentucky, USA": [
+      38.2098,
+      -84.5588
+    ],
+    "Melgar, Tolima, Colombia": [
+      4.204,
+      -74.6407
+    ],
+    "Moe's, Lexington, Kentucky, USA": [
+      38.0406,
+      -84.5037
+    ],
+    "Movistar Arena, Bogotá, Colombia": [
+      4.6487,
+      -74.0771
+    ],
+    "Prado, Tolima, Colombia": [
+      3.7514,
+      -74.9277
+    ],
+    "The Kentucky Castle, Versailles, Kentucky, USA": [
+      38.0526,
+      -84.7299
+    ],
+    "Villagarzón, Putumayo, Colombia": [
+      1.0293,
+      -76.6169
+    ],
+    "Villavicencio, Meta, Colombia": [
+      4.142,
+      -73.6266
+    ]
+  }
 }
