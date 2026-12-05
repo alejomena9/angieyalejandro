@@ -1,9 +1,109 @@
 {
-  "nombres": ["Angie", "Alejandro"],
+  "nombres": [
+    "Angie",
+    "Alejandro"
+  ],
   "inicio": "",
   "portada": "fotos/561280B2-3E3D-4AF8-918E-B3ECDC26148F.png",
   "portada_texto": "nosotros",
-  "recuerdos": [],
+  "recuerdos": [
+    {
+      "titulo": "Paseo al lago",
+      "fecha": "2025-12-30",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/2025-12-30-paseo-al-lago/2.jpg",
+        "fotos/2025-12-30-paseo-al-lago/3.jpg",
+        "fotos/2025-12-30-paseo-al-lago/1.jpg",
+        "fotos/2025-12-30-paseo-al-lago/4.jpg"
+      ]
+    },
+    {
+      "titulo": "Día de destilería",
+      "fecha": "2026-05-14",
+      "lugar": "Bluegrass Distillers, Kentucky",
+      "nota": "",
+      "fotos": [
+        "fotos/2026-05-14-dia-de-destileria/1.jpg",
+        "fotos/2026-05-14-dia-de-destileria/2.jpg",
+        "fotos/2026-05-14-dia-de-destileria/3.jpg"
+      ]
+    },
+    {
+      "titulo": "Noche de blanco",
+      "fecha": "",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/noche-de-blanco/1.jpg",
+        "fotos/noche-de-blanco/2.jpg"
+      ]
+    },
+    {
+      "titulo": "La cascada",
+      "fecha": "",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/la-cascada/1.jpg"
+      ]
+    },
+    {
+      "titulo": "Combinados de azul",
+      "fecha": "",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/combinados-de-azul/1.jpg"
+      ]
+    },
+    {
+      "titulo": "Desayuno juntos",
+      "fecha": "",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/desayuno-juntos/1.jpg"
+      ]
+    },
+    {
+      "titulo": "Nuestros ositos",
+      "fecha": "",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/nuestros-ositos/1.jpg"
+      ]
+    },
+    {
+      "titulo": "Lavándonos los dientes",
+      "fecha": "",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/lavandonos-los-dientes/1.jpg"
+      ]
+    },
+    {
+      "titulo": "Corte de pelo en casa",
+      "fecha": "",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/corte-de-pelo/1.jpg"
+      ]
+    },
+    {
+      "titulo": "Ella",
+      "fecha": "",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/ella/1.jpg"
+      ]
+    }
+  ],
   "canciones": [],
   "frases_propias": []
 }
