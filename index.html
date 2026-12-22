@@ -89,6 +89,8 @@ button{font:inherit;color:inherit}
 .track .from{font-size:.8rem;color:var(--muted);letter-spacing:.04em}
 .btn{display:inline-block;border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:.88rem;transition:border-color .15s}
 .btn:hover{border-color:var(--rose)}
+.track .embed{grid-column:1/-1;min-width:0}
+.track .embed iframe{display:block;width:100%;max-width:560px;height:200px;border:0;border-radius:12px;background:var(--rose-soft)}
 .tracks .empty-row{padding:18px 4px;color:var(--muted);border-bottom:1px solid var(--line)}
 
 /* Lugares */
@@ -452,7 +454,10 @@ body.editing{padding-bottom:84px}
       ]);
       const ops=el("div",{className:"ops"}), link=safeLink(s.link);
       if (link) ops.append(el("a",{className:"btn",href:link,target:"_blank",rel:"noopener",textContent:"▶ Escuchar"}));
-      list.append(el("li",{className:"track"},[info,ops]));
+      const li=el("li",{className:"track"},[info,ops]);
+      const emb = /^https:\/\/suno\.com\/embed\/[a-f0-9-]{36}$/i.test(s.embed||"") ? s.embed : "";
+      if (emb) li.append(el("div",{className:"embed"},[el("iframe",{src:emb, title:`${s.cancion} en Suno`, loading:"lazy", allow:"autoplay; clipboard-write", referrerPolicy:"strict-origin-when-cross-origin"})]));
+      list.append(li);
     });
   }
 
