@@ -140,6 +140,29 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:v
 #map.dark .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.5)}
 @media (max-width:720px){#map{height:320px}}
 
+/* Para ti, hoy */
+.daily-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:20px}
+.dcard{background:var(--card);border:1px solid var(--line);box-shadow:0 14px 34px -22px var(--shadow);padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.dcard .kicker{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+.dcard h3{font-size:1.5rem;line-height:1.2;margin:0}
+.dcard .big{font-family:var(--f-hand);font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.2;margin:0;overflow-wrap:anywhere}
+.dcard .closed{border:1.5px dashed var(--rose);background:var(--rose-soft);color:var(--ink);padding:26px 18px;text-align:center;cursor:pointer;font:inherit;width:100%}
+.dcard .closed b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.4rem;margin-bottom:4px}
+.dcard .reveal{animation:reveal .6s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.dcard .comeback{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.dcard .comeback b{color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 14px;cursor:pointer;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--rose)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#2f8f5b;background:color-mix(in srgb,#2f8f5b 14%,var(--paper))}
+.opt.wrong{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 14%,var(--paper))}
+.verdict{font-weight:700;margin:0}
+.dato{margin:0;color:var(--muted);font-size:.92rem}
+.edit-note{font-size:.82rem;color:var(--muted);margin:0}
+@media (prefers-reduced-motion:reduce){.dcard .reveal{animation:none}}
+
 /* Pensamientos */
 .thoughts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:20px}
 .thought{position:relative;background:var(--rose-soft);padding:18px 18px 14px;transform:rotate(var(--r,0deg));box-shadow:0 8px 20px -12px var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -207,6 +230,17 @@ body.editing{padding-bottom:84px}
     </figure>
   </header>
 
+  <section id="dailySec" hidden>
+    <div class="section-head">
+      <h2>Para ti, hoy</h2>
+      <p class="note">Cada día hay una razón nueva y una pregunta nueva. Solo una por día.</p>
+    </div>
+    <div class="daily-grid">
+      <article class="dcard" id="reasonCard" hidden></article>
+      <article class="dcard" id="quizCard" hidden></article>
+    </div>
+  </section>
+
   <section>
     <div class="section-head">
       <h2>Nuestros recuerdos</h2>
@@ -257,6 +291,8 @@ body.editing{padding-bottom:84px}
   <span class="lbl">Modo edición</span>
   <button class="btn primary" type="button" id="addMemBtn">+ Recuerdo</button>
   <button class="btn primary" type="button" id="addThoughtBtn">+ Pensamiento</button>
+  <button class="btn primary" type="button" id="addReasonBtn">+ Razón</button>
+  <button class="btn primary" type="button" id="addQuestionBtn">+ Pregunta</button>
   <button class="btn" type="button" id="exitEditBtn">Salir</button>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -605,7 +641,71 @@ body.editing{padding-bottom:84px}
     if (e.key==="ArrowLeft"){viewIdx=(viewIdx-1+n)%n;drawViewer();}
   });
 
-  function renderAll(){ renderHeader(); renderDaily(); renderTimeline(); renderSongs(); renderThoughts(); renderPlaces(); }
+  function renderAll(){ renderHeader(); renderDaily(); renderToday(); renderTimeline(); renderSongs(); renderThoughts(); renderPlaces(); }
+
+  /* Para ti, hoy: una razón y una pregunta por día */
+  const store = { get:k=>{ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set:(k,v)=>{ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  const todayKey = () => { const n=new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; };
+  function dayNumber(){
+    const [y,m,d]=(data.diario_inicio||"2026-12-21").split("-").map(Number);
+    const n=new Date(); const t=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());
+    return Math.max(0, Math.round((t-Date.UTC(y,m-1,d))/86400000));
+  }
+  function untilMidnight(){
+    const n=new Date(), mid=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);
+    const mins=Math.max(1,Math.round((mid-n)/60000)), h=Math.floor(mins/60), m=mins%60;
+    return h ? `${h} h ${m} min` : `${m} min`;
+  }
+  const comeback = what => el("p",{className:"comeback"},["Vuelve mañana por ", what, ". Faltan ", el("b",{className:"cd",textContent:untilMidnight()}), "."]);
+
+  function renderToday(){
+    const razones=(data.razones||[]).filter(Boolean), preguntas=(data.preguntas||[]).filter(q=>q&&q.pregunta&&(q.opciones||[]).length>1);
+    const n=dayNumber(), key=todayKey();
+    // Razón del día
+    const rc=$("reasonCard"); rc.textContent="";
+    rc.hidden = !razones.length && !editing;
+    if (razones.length){
+      const num=n+1, text=razones[n % razones.length];
+      rc.append(el("p",{className:"kicker",textContent:`Razón #${num}`}), el("h3",{textContent:"Por qué te quiero"}));
+      const seen=store.get("razon-"+key);
+      const show=()=>{ rc.querySelector(".closed")?.remove(); rc.insertBefore(el("p",{className:"big reveal",textContent:text}), rc.querySelector(".comeback")); };
+      if (seen) rc.append(el("p",{className:"big",textContent:text}));
+      else { const b=el("button",{type:"button",className:"closed"},[el("b",{textContent:"Toca para descubrirla"}),"Solo puedes ver una razón al día."]); b.onclick=()=>{ store.set("razon-"+key,true); show(); }; rc.append(b); }
+      rc.append(comeback(`la razón #${num+1}`));
+    } else rc.append(el("p",{className:"kicker",textContent:"Razón del día"}), el("p",{className:"edit-note",textContent:"Todavía no hay razones. Toca “+ Razón” para escribir la primera; ella verá una distinta cada día."}));
+    if (editing && razones.length) rc.append(el("p",{className:"edit-note",textContent:`Hay ${razones.length} razones guardadas. Cuando se acaben, vuelven a empezar.`}));
+
+    // Pregunta del día
+    const qc=$("quizCard"); qc.textContent="";
+    qc.hidden = !preguntas.length && !editing;
+    if (preguntas.length){
+      const q=preguntas[n % preguntas.length];
+      const hist=store.get("quiz-historial")||{}; const prev=hist[key];
+      const total=Object.keys(hist).length, ok=Object.values(hist).filter(h=>h.ok).length;
+      qc.append(el("p",{className:"kicker",textContent:`Pregunta #${n+1}`}), el("h3",{textContent:q.pregunta}));
+      const opts=el("div",{className:"opts"}); qc.append(opts);
+      const result=el("div",{style:"display:flex;flex-direction:column;gap:6px"}); qc.append(result);
+      const paint=(choice)=>{
+        [...opts.children].forEach((b,i)=>{ b.disabled=true; if(i===q.correcta) b.classList.add("right"); else if(i===choice) b.classList.add("wrong"); });
+        const right = choice===q.correcta;
+        result.textContent="";
+        result.append(el("p",{className:"verdict",textContent: right ? "¡Correcto! Me conoces." : `Casi. Era: ${q.opciones[q.correcta]}.`}));
+        if (q.dato) result.append(el("p",{className:"dato",textContent:q.dato}));
+        const h=store.get("quiz-historial")||{}; const t=Object.keys(h).length, k=Object.values(h).filter(x=>x.ok).length;
+        result.append(el("p",{className:"dato",textContent:`Has acertado ${k} de ${t} ${t===1?"pregunta":"preguntas"}.`}));
+      };
+      q.opciones.forEach((o,i)=>{ const b=el("button",{type:"button",className:"opt",textContent:o}); b.onclick=()=>{ const h=store.get("quiz-historial")||{}; if(!h[key]){ h[key]={i, ok:i===q.correcta}; store.set("quiz-historial",h); } paint(i); }; opts.append(b); });
+      if (prev) paint(prev.i);
+      else if (total) result.append(el("p",{className:"dato",textContent:`Has acertado ${ok} de ${total} ${total===1?"pregunta":"preguntas"}.`}));
+      qc.append(comeback("otra pregunta"));
+    } else qc.append(el("p",{className:"kicker",textContent:"Pregunta del día"}), el("p",{className:"edit-note",textContent:"Todavía no hay preguntas. Toca “+ Pregunta” para agregar una."}));
+    if (editing && preguntas.length) qc.append(el("p",{className:"edit-note",textContent:`Hay ${preguntas.length} preguntas guardadas. Cuando se acaben, vuelven a empezar.`}));
+
+    $("dailySec").hidden = rc.hidden && qc.hidden;
+  }
+  // Cuenta regresiva y cambio de día a medianoche
+  let lastDay=todayKey();
+  setInterval(()=>{ if (todayKey()!==lastDay){ lastDay=todayKey(); renderToday(); renderDaily(); renderCounter(); } else document.querySelectorAll(".dcard .cd").forEach(e=>e.textContent=untilMidnight()); }, 30000);
 
   /* Pensamientos */
   function renderThoughts(){
@@ -810,7 +910,43 @@ body.editing{padding-bottom:84px}
     $("formDlg").showModal(); text.focus();
   }
 
-  function setEditing(on){ editing=on; document.body.classList.toggle("editing", on); renderThoughts(); }
+  function openReasonForm(){
+    const f=$("dynForm"); f.textContent="";
+    const text=el("textarea",{id:"rText",maxLength:240,required:true,placeholder:"Porque cuando te ríes, se me olvida todo lo demás."});
+    const count=el("p",{className:"help",textContent:"0 / 240"}); text.oninput=()=>count.textContent=`${text.value.length} / 240`;
+    const err=el("p",{className:"err",role:"alert"});
+    const cancel=el("button",{type:"button",className:"btn",textContent:"Cancelar"}); cancel.onclick=()=>$("formDlg").close();
+    const ok=el("button",{type:"submit",className:"btn primary",textContent:"Guardar"});
+    f.append(el("h3",{textContent:"Nueva razón"}), el("p",{className:"help",textContent:"Ella verá una razón distinta cada día, en el orden en que las escribas."}), field("Razón", text), count, err, el("div",{className:"actions"},[cancel, ok]));
+    f.onsubmit=async e=>{ e.preventDefault(); const t=text.value.trim(); if(!t){ err.textContent="Escribe la razón."; return; }
+      ok.disabled=true; const done=await save("Nueva razón", [], d=>{ (d.razones ||= []).push(t); }); ok.disabled=false; if(done) $("formDlg").close(); };
+    $("formDlg").showModal(); text.focus();
+  }
+  function openQuestionForm(){
+    const f=$("dynForm"); f.textContent="";
+    const q=el("input",{type:"text",id:"qText",maxLength:140,required:true,placeholder:"¿Dónde fue nuestra primera cita?"});
+    const opts=[0,1,2,3].map(i=>el("input",{type:"text",id:`qOpt${i}`,maxLength:80,placeholder: i===0?"Respuesta correcta":"Otra opción"}));
+    const correct=el("select",{id:"qCorrect"},[0,1,2,3].map(i=>el("option",{value:String(i),textContent:`Opción ${i+1}`})));
+    const dato=el("input",{type:"text",id:"qDato",maxLength:160,placeholder:"Opcional: un detalle que aparece después de responder"});
+    const err=el("p",{className:"err",role:"alert"});
+    const cancel=el("button",{type:"button",className:"btn",textContent:"Cancelar"}); cancel.onclick=()=>$("formDlg").close();
+    const ok=el("button",{type:"submit",className:"btn primary",textContent:"Guardar"});
+    f.append(el("h3",{textContent:"Nueva pregunta"}), field("Pregunta", q), el("div",{className:"row2"},opts.map((o,i)=>field(`Opción ${i+1}`, o))), field("¿Cuál es la correcta?", correct), field("Detalle", dato), err, el("div",{className:"actions"},[cancel, ok]));
+    f.onsubmit=async e=>{ e.preventDefault();
+      const filled=opts.map(o=>o.value.trim()); const ci=+correct.value;
+      if(!q.value.trim()){ err.textContent="Escribe la pregunta."; return; }
+      if(!filled[ci]){ err.textContent="La opción marcada como correcta está vacía."; return; }
+      const list=[], map={}; filled.forEach((v,i)=>{ if(v){ map[i]=list.length; list.push(v); } });
+      if(list.length<2){ err.textContent="Escribe al menos dos opciones."; return; }
+      ok.disabled=true;
+      const done=await save("Nueva pregunta", [], d=>{ (d.preguntas ||= []).push({pregunta:q.value.trim(), opciones:list, correcta:map[ci], dato:dato.value.trim()}); });
+      ok.disabled=false; if(done) $("formDlg").close(); };
+    $("formDlg").showModal(); q.focus();
+  }
+  $("addReasonBtn").onclick=()=>openReasonForm();
+  $("addQuestionBtn").onclick=()=>openQuestionForm();
+
+  function setEditing(on){ editing=on; document.body.classList.toggle("editing", on); renderThoughts(); renderToday(); }
   $("editBtn").onclick=()=>{ if (getToken()) setEditing(true); else { $("tokenErr").textContent=""; $("tokenInput").value=""; $("tokenDlg").showModal(); } };
   $("tokenCancel").onclick=()=>$("tokenDlg").close();
   $("tokenForm").onsubmit=async e=>{
