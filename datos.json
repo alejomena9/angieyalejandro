@@ -117,7 +117,10 @@
         "fotos/ella/5.jpg",
         "fotos/ella/6.jpg",
         "fotos/ella/7.jpg",
-        "fotos/ella/video2.mp4"
+        "fotos/ella/video2.mp4",
+        "fotos/ella/8.jpg",
+        "fotos/ella/9.jpg",
+        "fotos/ella/10.jpg"
       ],
       "carrusel": true
     },
@@ -195,6 +198,38 @@
       ],
       "lugar": "Cincinnati, Ohio, USA",
       "nota": ""
+    },
+    {
+      "titulo": "Viaje a Colombia",
+      "fecha": "2026-12",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/2026-12-viaje-a-colombia/1.jpg",
+        "fotos/2026-12-viaje-a-colombia/2.jpg"
+      ]
+    },
+    {
+      "titulo": "Navidad en Bogotá",
+      "fecha": "2026-12",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/2026-12-navidad-en-bogota/1.jpg",
+        "fotos/2026-12-navidad-en-bogota/2.jpg",
+        "fotos/2026-12-navidad-en-bogota/3.jpg"
+      ]
+    },
+    {
+      "titulo": "Antes del viaje",
+      "fecha": "2026-12",
+      "lugar": "",
+      "nota": "",
+      "fotos": [
+        "fotos/2026-12-antes-del-viaje/1.jpg",
+        "fotos/2026-12-antes-del-viaje/2.jpg",
+        "fotos/2026-12-antes-del-viaje/3.jpg"
+      ]
     }
   ],
   "canciones": [
