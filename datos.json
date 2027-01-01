@@ -435,6 +435,1515 @@
       ],
       "correcta": 2,
       "dato": "Está en nuestra playlist; se puede escuchar aquí mismo."
+    },
+    {
+      "pregunta": "¿Qué día hicimos nuestros ositos en Build-A-Bear?",
+      "opciones": [
+        "7 de septiembre de 2026",
+        "9 de septiembre de 2026",
+        "14 de mayo de 2026",
+        "23 de diciembre de 2025"
+      ],
+      "correcta": 1,
+      "dato": "El osito con la pelota de fútbol y la osita con corona."
+    },
+    {
+      "pregunta": "¿En qué ciudad queda el Moe's donde comimos?",
+      "opciones": [
+        "Georgetown",
+        "Cincinnati",
+        "Lexington",
+        "Midway"
+      ],
+      "correcta": 2,
+      "dato": "Fue en mayo de 2026."
+    },
+    {
+      "pregunta": "¿En qué ciudad fue el partido donde me grabaste en la cancha?",
+      "opciones": [
+        "Cincinnati",
+        "Lexington",
+        "Louisville",
+        "Georgetown"
+      ],
+      "correcta": 0,
+      "dato": "Mayo de 2026, en Ohio."
+    },
+    {
+      "pregunta": "¿Qué día nos imaginamos cómo se verían nuestros hijos?",
+      "opciones": [
+        "24 de diciembre de 2025",
+        "31 de diciembre de 2025",
+        "23 de diciembre de 2025",
+        "7 de enero de 2026"
+      ],
+      "correcta": 2,
+      "dato": "Un día antes de nuestra primera Navidad juntos."
+    },
+    {
+      "pregunta": "¿Dónde fue nuestro día de piscina de diciembre de 2025?",
+      "opciones": [
+        "Prado, Tolima",
+        "Melgar, Tolima",
+        "Villavicencio, Meta",
+        "Villagarzón, Putumayo"
+      ],
+      "correcta": 1,
+      "dato": "La misma finca de nuestra noche en la finca."
+    },
+    {
+      "pregunta": "¿Qué camiseta tenía yo en la foto del espejo el día del desayuno del 7 de septiembre?",
+      "opciones": [
+        "Colombia",
+        "Millonarios",
+        "Brasil",
+        "Argentina"
+      ],
+      "correcta": 2,
+      "dato": "La amarilla con el 9."
+    },
+    {
+      "pregunta": "¿Quién canta “Salvavidas” con Aerophon?",
+      "opciones": [
+        "Frank Takuma",
+        "Juan Pablo Vega",
+        "Reik",
+        "Beéle"
+      ],
+      "correcta": 1,
+      "dato": "Está en nuestra playlist."
+    },
+    {
+      "pregunta": "¿De quién es “Mi Refe”?",
+      "opciones": [
+        "Feid",
+        "Jay Wheeler",
+        "Beéle y Ovy On The Drums",
+        "Matisse"
+      ],
+      "correcta": 2,
+      "dato": "Está en nuestra playlist."
+    },
+    {
+      "pregunta": "¿Qué canción de Jay Wheeler está en nuestra playlist?",
+      "opciones": [
+        "La Curiosidad",
+        "Eazt",
+        "Para Ti",
+        "Mi Todo"
+      ],
+      "correcta": 1,
+      "dato": "Se puede escuchar aquí mismo, en la playlist."
+    },
+    {
+      "pregunta": "¿En qué ciudad está el castillo donde nos tomamos fotos?",
+      "opciones": [
+        "Midway, Kentucky",
+        "Lexington, Kentucky",
+        "Versailles, Kentucky",
+        "Georgetown, Kentucky"
+      ],
+      "correcta": 2,
+      "dato": "The Kentucky Castle, el 7 de septiembre de 2026."
+    },
+    {
+      "pregunta": "¿Con qué canción de Son de Cali y Willy García te dediqué amor en salsa?",
+      "opciones": [
+        "Lo Que Te Sobre",
+        "Por Ti",
+        "Te Amo",
+        "Mi Amuleto"
+      ],
+      "correcta": 0,
+      "dato": "Es la más reciente de nuestra playlist."
+    },
+    {
+      "pregunta": "¿Cuál es tu recuerdo favorito de nosotros y por qué?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿De qué departamento es capital Villavicencio?",
+      "opciones": [
+        "Casanare",
+        "Meta",
+        "Arauca",
+        "Vichada"
+      ],
+      "correcta": 1,
+      "dato": "Allá pasamos nuestra primera Navidad."
+    },
+    {
+      "pregunta": "¿Qué fue lo primero que pensaste de mí cuando me conociste?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cómo le dicen a Villavicencio?",
+      "opciones": [
+        "La Ciudad de la Eterna Primavera",
+        "La Puerta del Llano",
+        "La Ciudad Bonita",
+        "La Sultana del Valle"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué canción te hace pensar en mí?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "Si pudiéramos volver a un solo día juntos, ¿cuál escogerías?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es el baile típico de los Llanos Orientales?",
+      "opciones": [
+        "Cumbia",
+        "Bambuco",
+        "Joropo",
+        "Mapalé"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué club jugué mis divisiones menores?",
+      "opciones": [
+        "Santa Fe",
+        "Millonarios",
+        "Atlético Nacional",
+        "América de Cali"
+      ],
+      "correcta": 1,
+      "dato": "Jugué ahí de los 15 a los 19 años."
+    },
+    {
+      "pregunta": "¿Qué lugar del mundo te gustaría conocer conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué departamento queda Melgar?",
+      "opciones": [
+        "Cundinamarca",
+        "Tolima",
+        "Huila",
+        "Meta"
+      ],
+      "correcta": 1,
+      "dato": "Queda justo en el límite con Cundinamarca."
+    },
+    {
+      "pregunta": "¿Qué es algo que hago que te hace reír?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cómo te imaginas un domingo perfecto conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es la capital del Tolima?",
+      "opciones": [
+        "Neiva",
+        "Ibagué",
+        "Girardot",
+        "Honda"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué comida te gustaría que preparáramos juntos?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cómo le dicen a Ibagué?",
+      "opciones": [
+        "La Capital Musical de Colombia",
+        "La Ciudad Blanca",
+        "La Perla del Pacífico",
+        "La Ciudad de los Parques"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué carrera estudié en Colombia?",
+      "opciones": [
+        "Administración",
+        "Ingeniería de Sistemas",
+        "Derecho",
+        "Comunicación Social"
+      ],
+      "correcta": 1,
+      "dato": "En la Universidad Católica de Colombia."
+    },
+    {
+      "pregunta": "¿Cuál ha sido el mejor regalo que te han dado?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué departamento queda Villagarzón?",
+      "opciones": [
+        "Caquetá",
+        "Amazonas",
+        "Putumayo",
+        "Nariño"
+      ],
+      "correcta": 2,
+      "dato": "Donde te pedí que fueras mi novia."
+    },
+    {
+      "pregunta": "¿Qué te gustaría que hiciéramos juntos este año?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es la capital del Putumayo?",
+      "opciones": [
+        "Mocoa",
+        "Florencia",
+        "Leticia",
+        "Pasto"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es algo que nunca me has contado de tu infancia?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué película verías conmigo una y otra vez?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es famoso en Prado, Tolima?",
+      "opciones": [
+        "Un volcán",
+        "Su represa",
+        "Un desierto",
+        "Una catedral de sal"
+      ],
+      "correcta": 1,
+      "dato": "Allá pasamos el fin de año."
+    },
+    {
+      "pregunta": "¿En qué universidad estudio en Kentucky?",
+      "opciones": [
+        "University of Kentucky",
+        "Transylvania University",
+        "Georgetown College",
+        "Berea College"
+      ],
+      "correcta": 2,
+      "dato": "Ciencias del Ejercicio y Administración en Deportes."
+    },
+    {
+      "pregunta": "¿Qué te hace sentir querida?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es la ciudad de la salsa en Colombia?",
+      "opciones": [
+        "Barranquilla",
+        "Medellín",
+        "Cali",
+        "Cartagena"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es tu foto favorita de nosotros?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué hábito mío te gusta más?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿De qué ciudad es Beéle?",
+      "opciones": [
+        "Cartagena",
+        "Santa Marta",
+        "Barranquilla",
+        "Montería"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "Si tuviéramos un perro, ¿cómo se llamaría?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿De qué ciudad es Shakira?",
+      "opciones": [
+        "Cartagena",
+        "Barranquilla",
+        "Santa Marta",
+        "Bogotá"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué equipo hago mis prácticas de marketing?",
+      "opciones": [
+        "Louisville City",
+        "Lexington Sporting Club",
+        "FC Cincinnati",
+        "Nashville SC"
+      ],
+      "correcta": 1,
+      "dato": "Desde marzo de 2025."
+    },
+    {
+      "pregunta": "¿Qué sueño tienes que todavía no me has contado?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿De qué ciudad es Karol G?",
+      "opciones": [
+        "Cali",
+        "Bogotá",
+        "Medellín",
+        "Pereira"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál fue el momento en que supiste que te gustaba?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Dónde es el carnaval más famoso de Colombia?",
+      "opciones": [
+        "Pasto",
+        "Barranquilla",
+        "Cali",
+        "Cartagena"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría aprender conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es tu plan ideal para una cita?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es la flor nacional de Colombia?",
+      "opciones": [
+        "El girasol",
+        "La rosa",
+        "La orquídea",
+        "El clavel"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿A quién representé en los Juegos Nacionales?",
+      "opciones": [
+        "Cundinamarca",
+        "Antioquia",
+        "Bogotá",
+        "Valle"
+      ],
+      "correcta": 2,
+      "dato": "Con la Selección Bogotá."
+    },
+    {
+      "pregunta": "¿Qué es lo que más extrañas de Colombia cuando no estás allá?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es el ave nacional de Colombia?",
+      "opciones": [
+        "El cóndor de los Andes",
+        "El águila arpía",
+        "El tucán",
+        "El colibrí"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿A qué ciudad te mudarías conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué tradición te gustaría que tuviéramos los dos?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es el árbol nacional de Colombia?",
+      "opciones": [
+        "El guayacán",
+        "La palma de cera",
+        "La ceiba",
+        "El roble"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué canción pondrías en nuestro próximo viaje en carro?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué sopa es típica de Bogotá?",
+      "opciones": [
+        "Sancocho",
+        "Ajiaco",
+        "Mondongo",
+        "Cuchuco"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué número llevo en la cadena?",
+      "opciones": [
+        "7",
+        "10",
+        "9",
+        "11"
+      ],
+      "correcta": 2,
+      "dato": "El número del goleador."
+    },
+    {
+      "pregunta": "¿Qué cosa pequeña te alegra el día?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué plato es típico de Antioquia?",
+      "opciones": [
+        "Lechona",
+        "Bandeja paisa",
+        "Tamal tolimense",
+        "Mote de queso"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que nunca cambiara entre nosotros?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué no puede faltar en la Navidad colombiana?",
+      "opciones": [
+        "Buñuelos y natilla",
+        "Pavo y puré",
+        "Tamales y chocolate",
+        "Pizza"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es tu recuerdo favorito de nuestra Navidad?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué tres palabras me describen?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Con qué día empieza tradicionalmente la Navidad en Colombia?",
+      "opciones": [
+        "1 de diciembre",
+        "7 de diciembre, Día de las Velitas",
+        "16 de diciembre",
+        "24 de diciembre"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es lo que más me gusta analizar del fútbol?",
+      "opciones": [
+        "Las estadísticas de apuestas",
+        "El video de los partidos",
+        "Los fichajes de Europa",
+        "Los uniformes"
+      ],
+      "correcta": 1,
+      "dato": "Análisis de video y de rendimiento."
+    },
+    {
+      "pregunta": "¿Qué te gustaría que yo supiera de ti que tal vez no sé?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué se reza en Colombia del 16 al 24 de diciembre?",
+      "opciones": [
+        "El rosario",
+        "La novena de aguinaldos",
+        "El viacrucis",
+        "Las posadas"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "Si escribieras una carta para leerla en diez años, ¿qué diría?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué plato te recuerda a tu casa?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuántas uvas se comen a la medianoche del 31?",
+      "opciones": [
+        "7",
+        "10",
+        "12",
+        "24"
+      ],
+      "correcta": 2,
+      "dato": "Una por cada deseo."
+    },
+    {
+      "pregunta": "¿Cuál es tu lugar favorito para estar tranquila?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Para qué se sale con una maleta a dar la vuelta a la cuadra el 31?",
+      "opciones": [
+        "Para tener plata",
+        "Para viajar en el año",
+        "Para el amor",
+        "Para la salud"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es mi sueño en el fútbol?",
+      "opciones": [
+        "Ser jugador profesional",
+        "Ser entrenador profesional o universitario",
+        "Ser árbitro",
+        "Ser comentarista"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te hace sentir orgullosa de ti misma?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es el río más importante de Colombia?",
+      "opciones": [
+        "Cauca",
+        "Amazonas",
+        "Magdalena",
+        "Atrato"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cómo celebrarías nuestro próximo aniversario?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿A qué altura, más o menos, está Bogotá?",
+      "opciones": [
+        "1.500 metros",
+        "2.600 metros",
+        "3.500 metros",
+        "900 metros"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué canción bailarías conmigo en la cocina?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es lo más espontáneo que te gustaría hacer conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Junto a qué estadio queda el Movistar Arena de Bogotá?",
+      "opciones": [
+        "El Campín",
+        "El Metropolitano",
+        "El Pascual Guerrero",
+        "El Atanasio Girardot"
+      ],
+      "correcta": 0,
+      "dato": "Donde vimos a Beéle."
+    },
+    {
+      "pregunta": "¿Qué carro tengo?",
+      "opciones": [
+        "Toyota Corolla",
+        "Ford Taurus",
+        "Honda Civic",
+        "Chevrolet Malibu"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué tienes ganas de lograr este año?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cómo le dicen a Millonarios?",
+      "opciones": [
+        "El Cardenal",
+        "El Embajador",
+        "El Rey de Copas",
+        "El Verde"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaba hacer de niña que todavía te gusta?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que hiciéramos un día de lluvia?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué año ganó Colombia la Copa América?",
+      "opciones": [
+        "1990",
+        "2001",
+        "2014",
+        "2016"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué recuerdo de Los charcos nunca se te va a olvidar?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué colombiano fue goleador del Mundial 2014?",
+      "opciones": [
+        "Radamel Falcao",
+        "Juan Guillermo Cuadrado",
+        "James Rodríguez",
+        "Carlos Bacca"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué liga universitaria jugué en Estados Unidos?",
+      "opciones": [
+        "NCAA D1",
+        "NAIA",
+        "NJCAA",
+        "USL"
+      ],
+      "correcta": 1,
+      "dato": "Tres años en Georgetown College."
+    },
+    {
+      "pregunta": "¿Cuál es el mejor consejo que te han dado?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué carrera de caballos famosa se corre en Kentucky?",
+      "opciones": [
+        "Belmont Stakes",
+        "Kentucky Derby",
+        "Preakness Stakes",
+        "Breeders' Cup"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te hace sentir en casa?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué ciudad se corre el Kentucky Derby?",
+      "opciones": [
+        "Lexington",
+        "Louisville",
+        "Frankfort",
+        "Bowling Green"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué destino de playa escogerías para nosotros?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué serie verías conmigo de principio a fin?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué mes se corre el Kentucky Derby?",
+      "opciones": [
+        "Marzo",
+        "Mayo",
+        "Julio",
+        "Octubre"
+      ],
+      "correcta": 1,
+      "dato": "El primer sábado de mayo."
+    },
+    {
+      "pregunta": "¿Cuál es tu postre favorito para compartir?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Por qué es famosa Lexington?",
+      "opciones": [
+        "Capital mundial del caballo",
+        "Capital del jazz",
+        "Capital del carbón",
+        "Capital de la música country"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué significa para ti una buena relación?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que hiciéramos más seguido?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué bebida es típica de Kentucky?",
+      "opciones": [
+        "Tequila",
+        "Ron",
+        "Bourbon",
+        "Vodka"
+      ],
+      "correcta": 2,
+      "dato": "Como en la destilería de Midway."
+    },
+    {
+      "pregunta": "¿Cuál es el momento más gracioso que hemos vivido?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es el apodo de Kentucky?",
+      "opciones": [
+        "The Sunshine State",
+        "The Bluegrass State",
+        "The Lone Star State",
+        "The Golden State"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te inspira?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cómo sería nuestra casa ideal?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es la capital de Kentucky?",
+      "opciones": [
+        "Louisville",
+        "Lexington",
+        "Frankfort",
+        "Georgetown"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que yo aprendiera a cocinar para ti?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué cadena de pollo frito nació en Kentucky?",
+      "opciones": [
+        "Popeyes",
+        "KFC",
+        "Chick-fil-A",
+        "Church's"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es algo que admiras de tu familia?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué nombre le pondrías a nuestra historia si fuera una película?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué cueva de Kentucky es la más larga del mundo?",
+      "opciones": [
+        "Carlsbad",
+        "Mammoth Cave",
+        "Luray",
+        "Lost River"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría hacer en tu cumpleaños conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué equipo universitario de básquet es famoso en Lexington?",
+      "opciones": [
+        "Louisville Cardinals",
+        "Kentucky Wildcats",
+        "Duke Blue Devils",
+        "Kansas Jayhawks"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te da paz cuando estás estresada?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué lugar de Kentucky te gustaría volver a visitar conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Quién canta “Vivir mi vida”?",
+      "opciones": [
+        "Marc Anthony",
+        "Romeo Santos",
+        "Carlos Vives",
+        "Juanes"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué canción de nuestra playlist te gusta más?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Quién canta “Propuesta indecente”?",
+      "opciones": [
+        "Prince Royce",
+        "Romeo Santos",
+        "Aventura",
+        "Juan Luis Guerra"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es tu recuerdo favorito del concierto de Beéle?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué cosas te hacen sentir cuidada?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué grupo cantaba Romeo Santos antes de ser solista?",
+      "opciones": [
+        "Xtreme",
+        "Aventura",
+        "Monchy y Alexandra",
+        "Grupo Extra"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué tipo de viaje prefieres: playa, montaña o ciudad?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué tipo de música toca Grupo Frontera?",
+      "opciones": [
+        "Bachata",
+        "Regional mexicano",
+        "Salsa",
+        "Reguetón"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué deporte te gustaría practicar conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es tu estación del año favorita y por qué?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Con quién cantó Shakira “La Tortura”?",
+      "opciones": [
+        "Alejandro Sanz",
+        "Carlos Vives",
+        "Juanes",
+        "Maná"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué tres cosas llevarías a una isla conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Quién canta “La Rebelión”?",
+      "opciones": [
+        "Grupo Niche",
+        "Joe Arroyo",
+        "Guayacán",
+        "Fruko"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que recordáramos de este año?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es algo que te da miedo intentar pero quisieras hacer?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué orquesta canta “Cali pachanguero”?",
+      "opciones": [
+        "Grupo Niche",
+        "Son de Cali",
+        "Orquesta Guayacán",
+        "Los Titanes"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué frase te repites cuando necesitas ánimo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿De qué ciudad es Joe Arroyo?",
+      "opciones": [
+        "Barranquilla",
+        "Cartagena",
+        "Cali",
+        "Santa Marta"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que te dijera más seguido?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es tu desayuno perfecto?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuándo se celebra Amor y Amistad en Colombia?",
+      "opciones": [
+        "14 de febrero",
+        "El tercer sábado de septiembre",
+        "1 de mayo",
+        "El último domingo de octubre"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué recuerdo de la finca en Melgar te hace sonreír?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuántos años se cumplen en las bodas de plata?",
+      "opciones": [
+        "10",
+        "25",
+        "40",
+        "50"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que hiciéramos el 7 de enero de cada año?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué libro o historia te marcó?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuántos años se cumplen en las bodas de oro?",
+      "opciones": [
+        "25",
+        "30",
+        "50",
+        "60"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es algo que te gustaría que construyéramos juntos?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Quién escribió “El amor en los tiempos del cólera”?",
+      "opciones": [
+        "Mario Vargas Llosa",
+        "Gabriel García Márquez",
+        "Isabel Allende",
+        "Jorge Isaacs"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es tu forma favorita de pasar una tarde conmigo?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que nuestros amigos dijeran de nosotros?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cómo se llama el pueblo de “Cien años de soledad”?",
+      "opciones": [
+        "Comala",
+        "Macondo",
+        "Aracataca",
+        "Santa María"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría agradecerme hoy?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Quién escribió “Puedo escribir los versos más tristes esta noche”?",
+      "opciones": [
+        "Pablo Neruda",
+        "Mario Benedetti",
+        "Gabriela Mistral",
+        "Octavio Paz"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es lo que más te gusta de cómo hablamos?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué plan harías conmigo con solo 20 mil pesos?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué novela colombiana cuenta la historia de amor de Efraín y María?",
+      "opciones": [
+        "La vorágine",
+        "María",
+        "Cien años de soledad",
+        "Delirio"
+      ],
+      "correcta": 1,
+      "dato": "De Jorge Isaacs."
+    },
+    {
+      "pregunta": "¿Qué te gustaría que hiciéramos para celebrar algo pequeño?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué película se dice “Siempre tendremos París”?",
+      "opciones": [
+        "Titanic",
+        "Casablanca",
+        "Notting Hill",
+        "Antes del amanecer"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es tu recuerdo favorito del fin de año en Prado?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué tres cosas te hacen feliz hoy?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué película de Pixar se aman Carl y Ellie?",
+      "opciones": [
+        "Toy Story",
+        "Up",
+        "Wall-E",
+        "Coco"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es algo que te gustaría que dejáramos atrás?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cómo se llaman los enamorados de “Titanic”?",
+      "opciones": [
+        "Jack y Rose",
+        "Noah y Allie",
+        "Romeo y Julieta",
+        "Sam y Molly"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué tipo de música pondrías en nuestra boda imaginaria?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que yo supiera hacer mejor?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué película se enamoran Noah y Allie?",
+      "opciones": [
+        "Diario de una pasión",
+        "Querido John",
+        "Un paseo para recordar",
+        "La La Land"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría escuchar de mí hoy?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿En qué país se desarrolla la película “Encanto”?",
+      "opciones": [
+        "México",
+        "Perú",
+        "Colombia",
+        "Venezuela"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "Si hoy fuera nuestro último día de vacaciones, ¿qué harías?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué momento de este álbum te gustaría vivir otra vez?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cómo se llama la familia de “Encanto”?",
+      "opciones": [
+        "Rivera",
+        "Madrigal",
+        "Buendía",
+        "Morales"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué le dirías a la persona que eras antes de conocerme?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuántos jugadores tiene un equipo de fútbol en la cancha?",
+      "opciones": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué nuevo recuerdo te gustaría agregar a este álbum?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuánto dura un partido de fútbol sin descuento?",
+      "opciones": [
+        "80 minutos",
+        "90 minutos",
+        "100 minutos",
+        "120 minutos"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué país ganó el Mundial de 2022?",
+      "opciones": [
+        "Francia",
+        "Brasil",
+        "Argentina",
+        "Croacia"
+      ],
+      "correcta": 2,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué países organizaron el Mundial de 2026?",
+      "opciones": [
+        "Estados Unidos, México y Canadá",
+        "España, Portugal y Marruecos",
+        "Brasil y Argentina",
+        "Qatar y Arabia Saudita"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué significa la tarjeta roja en el fútbol?",
+      "opciones": [
+        "Advertencia",
+        "Expulsión",
+        "Tiro libre",
+        "Cambio"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuántos minutos dura un tiempo extra completo?",
+      "opciones": [
+        "15",
+        "20",
+        "30",
+        "45"
+      ],
+      "correcta": 2,
+      "dato": "Dos tiempos de 15 minutos."
+    },
+    {
+      "pregunta": "¿Qué color tiene la camiseta de Brasil?",
+      "opciones": [
+        "Verde",
+        "Amarilla",
+        "Azul",
+        "Blanca"
+      ],
+      "correcta": 1,
+      "dato": "Como la que tenía en la foto del espejo."
+    },
+    {
+      "pregunta": "¿Qué te gustaría que hiciéramos el día que cumplamos seis meses más?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué desierto famoso queda en el Huila, cerca del Tolima?",
+      "opciones": [
+        "La Tatacoa",
+        "La Guajira",
+        "Sechura",
+        "Atacama"
+      ],
+      "correcta": 0,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué canción te gustaría agregar a nuestra playlist?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué instrumento es típico del joropo llanero?",
+      "opciones": [
+        "El acordeón",
+        "El arpa",
+        "La gaita",
+        "La marimba"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué foto nueva te gustaría que nos tomáramos?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué fruta colombiana es amarilla por fuera y tiene semillas gelatinosas adentro?",
+      "opciones": [
+        "Lulo",
+        "Maracuyá",
+        "Guanábana",
+        "Pitahaya"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué palabra usarías para describir nuestro año?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué se celebra en Colombia el 20 de julio?",
+      "opciones": [
+        "La Batalla de Boyacá",
+        "El Día de la Independencia",
+        "El Día de la Raza",
+        "El Día del Trabajo"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué pregunta te gustaría hacerme a mí?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Cuál es la capital del Meta?",
+      "opciones": [
+        "Yopal",
+        "Villavicencio",
+        "Puerto López",
+        "Granada"
+      ],
+      "correcta": 1,
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué te gustaría que dijera la razón de mañana?",
+      "tipo": "abierta",
+      "dato": ""
+    },
+    {
+      "pregunta": "¿Qué es lo que más te ha gustado de estas preguntas diarias?",
+      "tipo": "abierta",
+      "dato": ""
     }
   ]
 }
